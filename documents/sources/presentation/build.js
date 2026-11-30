@@ -10,6 +10,9 @@ const OUT_DIR = path.join(ROOT, 'documents/presentation-jour-j');
 const OUT = path.join(OUT_DIR, 'Wilbid-presentation-jour-J.pptx');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-deck-'));
 const SITE = 'https://sedsgd.github.io/wilbid_game_night/';
+/* Bouton « Minuteur » : ouvre la page des minuteurs directement sur le bon jeu (minuteurs/index.html#<id>) */
+const TIMER_URL = id => `${SITE}minuteurs/index.html#${id}`;
+const TIMER_NOTE = 'Le bouton Minuteur, en haut à droite, ouvre le minuteur de ce moment dans le navigateur (internet nécessaire). Espace pour lancer ou mettre en pause, F pour le plein écran. Revenir à la présentation avec Alt+Tab (Cmd+Tab sur Mac). Sans internet : ouvrir minuteurs/index.html depuis une copie du dépôt.';
 
 /* data.js attend un navigateur : on lui donne un faux window */
 const ctx = { window: {}, location: { protocol: 'file:', hostname: '' } };
@@ -98,6 +101,13 @@ async function build() {
     s.addText(text, { isTextBox: true, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.2, x, y, w: ww, h: 0.44, fill: { color: fill }, color, fontSize: 14, bold: true, align: 'center', valign: 'middle', margin: 0, objectName: 'pastille' });
     return ww;
   };
+  /* bouton cliquable en haut à droite ; le lien est posé sur les formes nommées « minuteur-<id> » après l'écriture (voir addTimerLinks) */
+  const timerButton = (s, id, fill) => {
+    const w = 2.45, h = 0.62, x = W - M - w, y = 0.59, name = 'minuteur-' + id, ink = fill === PALM ? DEEP : INK;
+    s.addText('Minuteur', { isTextBox: true, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.31, x, y, w, h, fill: { color: fill || KOLA },
+      color: ink, fontSize: 20, bold: true, align: 'left', valign: 'middle', margin: [54, 0, 0, 0], objectName: name, shadow: shadow() });
+    s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: x + 0.32, y: y + 0.19, w: 0.27, h: 0.24, rotate: 90, fill: { color: ink }, line: { color: ink, width: 0 }, objectName: name });
+  };
   const kicker = (s, text, x, y, w, color) => tb(s, text.toUpperCase(), { x, y, w, h: 0.4, fontSize: 16, bold: true, charSpacing: 3, color: color || KOLA });
 
   /* largeur moyenne d'un caractère en Arial ≈ 0,5 em : estimation des lignes pour éviter les débordements */
@@ -139,7 +149,8 @@ async function build() {
     if (o.body) { tb(s, o.body, { x: 6.3, y, w: 6.2, h: bH, fontSize: 20, color: MUTE, valign: 'top' }); y += bH; }
     if (o.next) { y += 0.3; tb(s, 'ENSUITE', { x: 6.3, y, w: 1.4, h: 0.44, fontSize: 13, bold: true, charSpacing: 2, color: MUTE, valign: 'middle' });
                   chip(s, o.next, 7.7, y, CARD, INK); }
-    if (o.notes) NOTES(s, o.notes);
+    if (o.timer) timerButton(s, o.timer, o.timerFill);
+    if (o.notes) NOTES(s, o.notes + (o.timer ? '\n' + TIMER_NOTE : ''));
     return s;
   }
 
@@ -304,13 +315,14 @@ async function build() {
       interlude(secTitle, {
         em: g.id, kicker: (fin ? 'La finale' : 'Jeu ' + g.num) + ' · ' + g.dur + ' min', kColor: fin ? PALM : KOLA,
         title: g.name.fr, accent: g.kind.fr.charAt(0).toUpperCase() + g.kind.fr.slice(1), body: g.pitch.fr,
-        notes: `${it ? it.at + ' · ' : ''}${g.name.fr} (${g.dur} min, ${g.fmt.fr}). Lire l’accroche à voix haute, puis passer aux règles. Préparer le minuteur : page Minuteurs, ${fin ? 'Finale' : 'jeu ' + g.num}.${g.id === 'feymen' ? ' Annoncer que les missions Kongossa se ferment à la fin de ce jeu : dernières cartes dans la boîte Kongossa avant 02h40.' : ''}`,
+        notes: `${it ? it.at + ' · ' : ''}${g.name.fr} (${g.dur} min, ${g.fmt.fr}). Lire l’accroche à voix haute, puis passer aux règles. Le bouton Minuteur est sur la slide des règles.${g.id === 'feymen' ? ' Annoncer que les missions Kongossa se ferment à la fin de ce jeu : dernières cartes dans la boîte Kongossa avant 02h40.' : ''}`,
       });
     }
     // règles + barème
     {
       const s = pres.addSlide({ masterName: 'WB_CONTENU', sectionTitle: secTitle });
       s.addText([{ text: g.name.fr }, { text: '  ·  les règles', options: { color: MUTE, bold: false } }], { placeholder: 'title' });
+      timerButton(s, g.id, fin ? SAFOU : KOLA);
       const crowded = g.score.fr.length > 4;
       const lx = M, lw = crowded ? 6.0 : 7.35, top = 1.55, bottom = 6.75, numD = 0.46, tx = lx + numD + 0.25, tw = lw - numD - 0.25;
       const R = g.rules.fr;
@@ -329,7 +341,7 @@ async function build() {
         y += hs[i] + gap;
       });
       scoreCard(s, g.score.fr, g.max, crowded ? null : g.tip.fr, crowded);
-      NOTES(s, `Expliquer les règles (5 minutes au plus), répondre aux questions, puis lancer le minuteur. Format : ${g.fmt.fr}.${fin ? '' : '\nRappel : les missions Kongossa sont en pause pendant l’explication des règles.'}\nRègles complètes en anglais sur le site (bouton EN) pour les joueurs anglophones.${crowded ? '\nLe conseil à donner : ' + g.tip.fr : ''}`);
+      NOTES(s, `Expliquer les règles (5 minutes au plus), répondre aux questions, puis cliquer sur Minuteur et le lancer. Format : ${g.fmt.fr}.\n${TIMER_NOTE}${fin ? '' : '\nRappel : les missions Kongossa sont en pause pendant l’explication des règles.'}\nRègles complètes en anglais sur le site (bouton EN) pour les joueurs anglophones.${crowded ? '\nLe conseil à donner : ' + g.tip.fr : ''}`);
     }
   }
 
@@ -342,13 +354,13 @@ async function build() {
     notes: 'Passer sur l’écran du classement de l’appli (bouton Écran), puis revenir à la présentation pour le repas.' });
   interlude(sec, { em: 'repas', kicker: at('repas').at + ' · ' + at('repas').d, kColor: PALM, title: 'Repas et musique', accent: 'Merci à toutes celles et ceux qui ont cuisiné',
     body: 'On mange, on danse, on refait ses alliances… et on avance ses missions Kongossa.', next: `${at('wouri').at} · ${G.wouri.name.fr}`,
-    notes: 'Laisser cette slide pendant tout le repas. Prévenir 10 minutes avant la reprise.' });
+    timer: 'repas', timerFill: PALM, notes: 'Laisser cette slide pendant tout le repas. Prévenir 10 minutes avant la reprise.' });
 
   sec = 'Jeux 5 à 7'; pres.addSection({ title: sec });
   game(G.wouri, sec); game(G.code, sec);
   interlude(sec, { em: 'pause', kicker: at('pause').at + ' · ' + at('pause').d, kColor: PALM, title: 'Pause', accent: 'On souffle, on boit un coup',
     body: 'Dernière ligne droite pour vos missions Kongossa : la boîte ferme à 02h40, à la fin des Feymen.', next: `${at('feymen').at} · ${G.feymen.name.fr}`,
-    notes: 'Pause de 20 minutes. Préparer les cartes rôle et les enveloppes des Feymen.' });
+    timer: 'pause', timerFill: PALM, notes: 'Pause de 20 minutes. Préparer les cartes rôle et les enveloppes des Feymen.' });
   game(G.feymen, sec);
 
   /* ========== 3. FINALE ========== */
@@ -441,6 +453,7 @@ async function build() {
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
+  await addTimerLinks(OUT);
   console.log('Écrit :', OUT);
 }
 
@@ -458,6 +471,35 @@ async function applyTheme(file, theme) {
   zip.file(f, xml);
   for (const k of Object.keys(zip.files)) if (zip.files[k].dir) delete zip.files[k];  // pas d'entrées de dossier
   fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
+}
+
+/* pptxgenjs ne sait pas mettre un lien sur une forme qui contient du texte : on l'ajoute dans le XML.
+   Un lien sur la forme (et non sur le texte) évite le soulignement et rend tout le bouton cliquable. */
+async function addTimerLinks(file) {
+  const JSZip = require(require.resolve('jszip', { paths: [require.resolve('pptxgenjs')] }));
+  const zip = await JSZip.loadAsync(fs.readFileSync(file));
+  let count = 0;
+  for (const f of Object.keys(zip.files).filter(f => /^ppt\/slides\/slide\d+\.xml$/.test(f))) {
+    let xml = await zip.file(f).async('string');
+    if (!xml.includes('name="minuteur-')) continue;
+    const relsPath = f.replace('slides/', 'slides/_rels/') + '.rels';
+    let rels = await zip.file(relsPath).async('string');
+    const ids = new Map();
+    xml = xml.replace(/<p:cNvPr id="(\d+)" name="minuteur-([a-z]+)"\s*(\/?)>/g, (m, n, id, selfClosing) => {
+      if (!ids.has(id)) {
+        const rId = 'rIdMinuteur' + id;
+        ids.set(id, rId);
+        rels = rels.replace('</Relationships>', `<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${TIMER_URL(id)}" TargetMode="External"/></Relationships>`);
+      }
+      count++;
+      return `<p:cNvPr id="${n}" name="minuteur-${id}"><a:hlinkClick r:id="${ids.get(id)}" tooltip="Ouvrir le minuteur"/>${selfClosing ? '</p:cNvPr>' : ''}`;
+    });
+    zip.file(f, xml); zip.file(relsPath, rels);
+  }
+  if (!count) throw new Error('Aucun bouton Minuteur trouvé');
+  for (const k of Object.keys(zip.files)) if (zip.files[k].dir) delete zip.files[k];
+  fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
+  console.log('Boutons Minuteur liés :', count);
 }
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
