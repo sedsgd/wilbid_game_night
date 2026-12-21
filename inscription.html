@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://sedsgd.github.io/wilbid_game_night/assets/hero.jpg">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="joueurs.css">
 </head>
@@ -19,14 +21,14 @@
  <nav class="nav" aria-label="Menu"><a class="pill js-home" href="index.html" data-h="#regles" data-i="nRules">Les règles</a><button class="pill" id="lang" type="button">EN</button></nav>
 </div></header>
 
-<section class="intro"><div class="wrap">
+<section class="intro" aria-labelledby="introT"><div class="wrap">
  <div>
   <span class="acc" data-i="kick">inscription</span>
-  <h1 data-i="h1">Réserve ta place pour la nuit.</h1>
+  <h1 id="introT" data-i="h1">Réserve ta place pour la nuit.</h1>
   <p data-i="lead">Deux minutes pour t’inscrire. Tes réponses aident le MJ à préparer les équipes, les badges et le jeu « Qui est qui ? ».</p>
   <div class="nightbox" id="nightbox" hidden><i></i><span id="nightTxt"></span></div>
  </div>
- <ul class="keys" id="keys"></ul>
+ <ul class="keys" id="keys"><li><b>19h30</b><span>accueil, jusqu’à 4h environ</span></li><li><b>8&nbsp;€</b><span>de cotisation, dont 5&nbsp;€ pour la cagnotte</span></li><li><b>1 plat</b><span>ou une boisson pour le repas partagé</span></li><li><b>8 jeux</b><span>dont une finale à 4, devant tout le monde</span></li></ul>
 </div></section>
 
 <main class="main"><div class="wrap"><div class="formwrap">
@@ -153,7 +155,7 @@ function links(){document.querySelectorAll('.js-home').forEach(a=>{a.href=SITE+(
 function apply(){const u=T[lang];document.documentElement.lang=lang;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=u[e.dataset.i];if(typeof v!=='string')return;if('html' in e.dataset)e.innerHTML=v;else e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=u[e.dataset.ph]||'');
- $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',lang==='en'?'Français':'English');
+ $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',u.langBtn+' · '+(lang==='en'?'Français':'English'));
  $('#keys').innerHTML='';u.keys.forEach(([b,s])=>{const li=document.createElement('li');const x=document.createElement('b');x.textContent=b;const y=document.createElement('span');y.textContent=s;li.append(x,y);$('#keys').append(li)});
  const lv=$('#lives').value;$('#lives').innerHTML='';u.livesO.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;$('#lives').append(o)});$('#lives').value=lv||'Erlangen';
  radios($('#gender'),'gender',u.genderO,val('gender')??'');radios($('#pub'),'pub',u.pubO,val('pub')||'name');

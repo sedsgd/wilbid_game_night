@@ -9,11 +9,13 @@
 <!-- GitHub Pages sert cette page pour toute adresse inconnue, à n'importe quelle profondeur : les liens partent donc de la racine du site. -->
 <base href="/wilbid_game_night/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Même identité que le site (Ndop Nuit) : nuit indigo, craie, jaune palme. L'affiche des Feymen sert d'image : quelqu'un a fait disparaître la page. */
 :root{--bg:#141E4A;--deep:#0D1538;--ink:#F4F3EF;--mute:#B9C0E6;--line:rgba(244,243,239,.14);--palm:#F2B705;
- --fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
+ --fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--ft);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:clip}
 a{color:inherit}
@@ -50,7 +52,7 @@ footer{position:relative;z-index:1}
 <body>
 <header><div class="wrap">
  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg>wilbid</a>
- <button class="lang" id="lang" type="button" aria-label="Read in English">FR · EN</button>
+ <button class="lang" id="lang" type="button" aria-label="FR · EN, read in English">FR · EN</button>
 </div></header>
 <main>
  <img class="art" src="assets/art-feymen.jpg" alt="" width="720" height="1080">
@@ -76,7 +78,7 @@ if(!T[lang])lang='fr';
 function paint(){
  const d=T[lang];document.documentElement.lang=lang;document.title=d.t;
  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=d[e.dataset.i]});
- document.getElementById('lang').setAttribute('aria-label',d.sw);
+ document.getElementById('lang').setAttribute('aria-label','FR · EN, '+d.sw);
 }
 document.getElementById('lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';try{localStorage.setItem('wb-lang',lang)}catch(e){}paint()});
 paint();

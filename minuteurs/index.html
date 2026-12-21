@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilbid, minuteurs de la nuit</title>
+<meta name="description" content="Les minuteurs de la Wilbid Game Night : un compte à rebours par jeu, à projeter pendant la nuit.">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* VOICE: a stage clock for a party night, calm when it runs, loud when time is up.
@@ -14,7 +17,7 @@
    COLOUR and TYPE: indigo field, chalk white, palm yellow for the last minute, kola red for the last seconds. Syne, Manrope, Instrument Serif.
    LAYOUT: home = the night's schedule in two columns, before and after dinner; timer = medallion left, digits right, phase track and controls at the foot. */
 :root{color-scheme:dark;--indigo:#141E4A;--deep:#0D1538;--indigo2:#2B3F9E;--chalk:#F4F3EF;--kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--mute:#B9C0E6;--line:rgba(244,243,239,.16);
---fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;--accent:var(--chalk)}
+--fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;--accent:var(--chalk)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -56,8 +59,9 @@ kbd{font:700 12px var(--ft);border:1px solid var(--line);border-bottom-width:2px
 .ib:hover{background:var(--indigo2)}
 .ib svg{width:20px;height:20px}
 .ib.lnk{text-decoration:none;color:var(--chalk)}
+.ib.js-lang{white-space:nowrap}
 .ib[hidden]{display:none}
-@media(max-width:700px){.ib .bk,.ib.lnk span{display:none}.ib.lnk#toRules span,.ib.js-org span{display:inline}}
+@media(max-width:700px){.ib .bk,.ib.js-site span,#toRules span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .ib[aria-pressed=false]{opacity:.55}
 
 /* ---------- timer ---------- */
@@ -65,7 +69,7 @@ kbd{font:700 12px var(--ft);border:1px solid var(--line);border-bottom-width:2px
 body.on #timer{display:grid}body.on #home{display:none}
 .t-top{display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:2}
 .t-game{display:flex;align-items:center;gap:14px}
-.t-game .pill{background:var(--kola);color:#fff;font:800 14px var(--ft);padding:6px 14px;border-radius:99px;white-space:nowrap}
+.t-game .pill{flex:none;background:#CC3A24;color:#fff;font:800 14px var(--ft);padding:6px 14px;border-radius:99px;white-space:nowrap}
 .fin-on .t-game .pill{background:var(--safou)}
 .t-game b{font:800 clamp(18px,1.8vw,26px) var(--fd);letter-spacing:-.03em}
 .stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(16px,4vw,72px);position:relative;z-index:1}
@@ -138,7 +142,7 @@ body.idle .foot,body.idle .t-top .tools{opacity:0}body.idle{cursor:none}
  .seg span{display:none}.t-game b{display:none}
 }
 @media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
-@media (max-width:600px){.cb{height:48px;padding:0 14px}.cb.go{height:56px;padding:0 22px}.cb .lbl{display:none}
+@media (max-width:600px){.cb{height:48px;padding:0 14px}.cb.go{height:56px;padding:0 22px}.cb .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .tile{grid-template-columns:auto 54px minmax(0,1fr);gap:0 12px;padding:12px 14px}.tile .t{font-size:17px;min-width:58px;grid-row:1/span 2}:lang(en) .tile .t{min-width:76px;font-size:15px}.tile img{width:54px;height:54px;grid-row:1/span 2}.tile .m{grid-column:3;text-align:left}.tile .m i{display:inline;font-size:14px;color:var(--mute);font-weight:600}.tile .m i::after{content:" · "}.tile .m i:only-child::after{content:""}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .acc::first-letter,.kick::first-letter,.kicker::first-letter{text-transform:uppercase}
@@ -155,13 +159,14 @@ body.idle .foot,body.idle .t-top .tools{opacity:0}body.idle{cursor:none}
 <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4.5v14l-5-4.5H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-rules" viewBox="0 0 24 24"><path d="M6 17.5V7A2.5 2.5 0 0 1 8.5 4.5H18V15H8.5A2.5 2.5 0 0 0 8.5 20H18M10 8.5h4.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
 <main id="home">
  <div class="h-top">
   <a class="logo js-site" href="../index.html" aria-label="wilbid, accueil du site"><svg width="34" height="34"><use href="#kola"/></svg>wilbid</a>
-  <div class="tools"><a class="ib lnk js-org" href="../classement.html"><span data-i="org">Organisation</span></a><a class="ib lnk js-site" href="../index.html"><svg><use href="#i-home"/></svg><span data-i="site">Le site</span></a><button class="ib js-lang" type="button" aria-label="Langue / Language">FR · EN</button></div>
+  <div class="tools"><a class="ib lnk js-org" href="../classement.html"><span data-i="org">Organisation</span></a><a class="ib lnk js-site" href="../index.html"><svg><use href="#i-home"/></svg><span data-i="site">Le site</span></a><button class="ib js-lang" type="button" aria-label="FR · EN, langue / language">FR · EN</button></div>
  </div>
  <header class="h-head">
   <div class="acc" data-i="kick">saison 1 · Ndop Nuit</div>
@@ -174,15 +179,15 @@ body.idle .foot,body.idle .t-top .tools{opacity:0}body.idle{cursor:none}
  <div class="band-pattern"></div>
 </main>
 
-<section id="timer" aria-live="off">
+<section id="timer" role="main" aria-live="off">
  <div class="t-top">
   <div class="t-game">
-   <button class="ib" type="button" id="back" aria-label="Tous les minuteurs"><svg><use href="#i-home"/></svg><span class="bk" data-i="home">Tous les minuteurs</span></button>
+   <button class="ib" type="button" id="back"><svg><use href="#i-home"/></svg><span class="bk" data-i="home">Tous les minuteurs</span></button>
    <span class="pill" id="tNum"></span><b id="tName"></b>
   </div>
   <div class="tools">
-   <a class="ib lnk" id="toRules" href="../index.html"><span data-i="rules">Règles du jeu</span></a>
-   <button class="ib js-lang" type="button" aria-label="Langue / Language">FR · EN</button>
+   <a class="ib lnk" id="toRules" href="../index.html"><svg><use href="#i-rules"/></svg><span data-i="rules">Règles du jeu</span></a>
+   <button class="ib js-lang" type="button" aria-label="FR · EN, langue / language">FR · EN</button>
    <button class="ib" type="button" id="snd" aria-pressed="true" aria-label="Son"><svg><use href="#i-sound"/></svg></button>
    <button class="ib" type="button" id="fs" aria-label="Plein écran"><svg><use href="#i-full"/></svg></button>
   </div>
@@ -323,7 +328,7 @@ let game=null,steps=[],idx=0,rem=0,endAt=0,running=false,lastSec=-1,loop=0,wake=
 const grid=$('#grid');
 function renderHome(){
  grid.innerHTML=ORDER.map(id=>{const g=T.find(x=>x.id===id),n=rounds(g),lbl=g.brk?L().brk:g.fin?L().final:L().game+' '+g.num;
-  return `<li><button class="tile${g.brk?' brk':''}${g.fin?' fin':''}" type="button" data-id="${g.id}"><span class="t">${time(g.at)}</span><img src="assets/em-${g.img}.jpg" alt=""><span><small>${g.brk?lbl+' · '+tx(g.phases[0]):lbl+' · '+tx(g.tag)}</small><b>${tx(g.name)}</b></span><span class="m"><i>${Math.round(total(g)/60)}\u00a0min</i>${n?`<span>${n}</span>`:''}</span></button></li>`}).join('');
+  return `<li><button class="tile${g.brk?' brk':''}${g.fin?' fin':''}" type="button" data-id="${g.id}"><span class="t">${time(g.at)}</span><img src="assets/em-${g.img}.jpg" alt="" loading="lazy" decoding="async"><span><small>${g.brk?lbl+' · '+tx(g.phases[0]):lbl+' · '+tx(g.tag)}</small><b>${tx(g.name)}</b></span><span class="m"><i>${Math.round(total(g)/60)}\u00a0min</i>${n?`<span>${n}</span>`:''}</span></button></li>`}).join('');
  $('#keys').innerHTML=L().keys.map(k=>`<span><kbd>${k[0]}</kbd>${k[1]}</span>`).join('');
  document.querySelectorAll('[data-i]').forEach(e=>{const v=L()[e.dataset.i];if(typeof v==='string')e.textContent=v});
  document.documentElement.lang=lang;

@@ -5,7 +5,7 @@
 Une page publiée sur claude.ai ne peut charger que ses propres fichiers : elle n'a ni le dossier fonts/ du site,
 ni les dossiers parents, et elle ne peut pas joindre Supabase. Ce script copie donc chaque page avec ses images
 dans un dossier à part, et y change quatre choses :
-  1. le lien vers fonts/fonts.css devient un lien Google Fonts (autorisé sur claude.ai) ;
+  1. le lien vers fonts/fonts.css devient un lien Google Fonts (autorisé sur claude.ai), et le préchargement des polices du site disparaît ;
   2. les chemins ../../ de la lettre pointent vers ses propres copies de data.js et des images ;
   3. le client Supabase n'est pas chargé : les pages s'affichent alors sans les données en direct ;
   4. la page d'entrée reçoit une courte description pour la recherche de claude.ai.
@@ -20,6 +20,7 @@ GF = '<link href="https://fonts.googleapis.com/css2?family={}&display=swap" rel=
 S1 = GF.format("Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1")
 ID = GF.format("Syne:wght@600;700;800&family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;600&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,900")
 FONT_LINK = re.compile(r'<link rel="stylesheet" href="(?:\.\./)*fonts/fonts\.css">')
+PRELOAD = re.compile(r'<link rel="preload" href="(?:\.\./)*fonts/[^"]+" as="font"[^>]*>\n')
 
 # nom du dossier de sortie : (dossier source, pages, autres fichiers, lien polices, description pour la recherche)
 PAGES = {
@@ -49,7 +50,9 @@ for name, (src, pages, extras, fonts, search) in PAGES.items():
             html, n = FONT_LINK.subn(fonts, html)
             assert n == 1, f"{name}/{page} : lien fonts.css introuvable"
         html = html.replace("../../data.js", "data.js").replace("../../assets/", "assets/")
+        html = PRELOAD.sub("", html)
         html = html.replace('<script src="vendor/supabase.js"></script>\n', "")
+        html = html.replace('<script src="vendor/supabase.js" async onload="WB_initLive()" onerror="WB_initLive()"></script>', "<script>WB_initLive()</script>")
         if page == "index.html":
             assert len(search) < 600 and '"' not in search
             html, n = re.subn(r"(<title>[^<]*</title>)", lambda m: m.group(1) + f'\n<meta name="claude:search" content="{search}">', html, count=1)

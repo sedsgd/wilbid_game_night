@@ -215,7 +215,7 @@ const logoBg={'ndop-nuit':'#0d1538','toghu-velours':'#1a1316','code-du-chef':'#f
 document.getElementById('boards').innerHTML=D.map(d=>`
 <section class="band board" id="${d.id}" style="background:${d.bg};--bc:${d.ink}">
 <div class="wrap">
-<div class="bhead"><div><h2 style="font-family:${d.fd},sans-serif;font-weight:${d.fdw};${d.id==='code-du-chef'?'font-stretch:125%;':''}">${esc(d.name)}</h2><p>${esc(d.pitch)}</p></div>${d.rec?'<span class="tag" style="background:#e0452f;color:#fff">Retenue</span>':''}</div>
+<div class="bhead"><div><h2 style="font-family:${d.fd},sans-serif;font-weight:${d.fdw};${d.id==='code-du-chef'?'font-stretch:125%;':''}">${esc(d.name)}</h2><p>${esc(d.pitch)}</p></div>${d.rec?'<span class="tag" style="background:#cc3a24;color:#fff">Retenue</span>':''}</div>
 <div class="mocks">
 <div class="cover">${cover[d.id]()}</div>
 <div><div class="badges">${[0,1,2].map(i=>`<div class="badge">${badge(d,i)}</div>`).join('')}</div>

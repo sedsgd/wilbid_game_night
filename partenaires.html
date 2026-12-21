@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://sedsgd.github.io/wilbid_game_night/partenaires.html">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE  a warm invitation to local businesses and associations: concrete, honest about the budget, easy to answer.
@@ -18,7 +20,7 @@
    COLOUR indigo night, chalk paper bands, palm for actions, kola for labels. TYPE Syne titles, Manrope text, Instrument Serif accents. */
 :root{--bg:#141E4A;--deep:#0D1538;--card:#1C2860;--indigo2:#2B3F9E;--ink:#F4F3EF;--mute:#B9C0E6;--line:rgba(244,243,239,.14);
  --kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--paper:#F4F3EF;--paper-ink:#141E4A;--paper-mute:#3A4270;--paper-line:#DAD8CF;
- --fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
+ --fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -176,13 +178,13 @@ footer .copy::before{content:"";flex:0 0 100%;height:1px;background:var(--line);
 
 <main>
 <section class="hero">
- <img src="assets/hero.jpg" alt="" fetchpriority="high">
+ <img src="assets/hero.jpg" srcset="assets/hero-960.jpg 960w, assets/hero.jpg 1536w" sizes="(max-width:700px) 300px, 100vw" width="1536" height="1024" alt="" fetchpriority="high">
  <div class="wrap"><div class="in">
   <span class="acc" data-i="hK">devenir partenaire · saison 1</span>
   <h1 data-i="hT">Mettez votre nom sur la nuit.</h1>
   <p data-i="hL">La Wilbid Game Night réunit les étudiants camerounais de Bamberg, Erlangen et Nürnberg pour une nuit entière de jeux de stratégie. Nous cherchons des partenaires pour la faire grandir.</p>
   <div class="ctas"><a class="btn y" href="#contact" data-i="hC1">Proposer un partenariat</a><a class="btn" id="pdf" href="documents/proposition/Wilbid-dossier-partenariat.pdf" download data-i="hC2">Télécharger le dossier (PDF)</a></div>
-  <div class="facts" id="facts"></div>
+  <div class="facts" id="facts"><div><b>35</b>membres dans la communauté</div><div><b>15 à 20+</b>joueurs à chaque soirée</div><div><b>4</b>soirées par an</div><div><b>8&nbsp;h</b>de présence, 19h30 à 4h</div></div>
  </div></div>
 </section>
 
@@ -190,11 +192,11 @@ footer .copy::before{content:"";flex:0 0 100%;height:1px;background:var(--line);
  <div>
   <span class="kick" data-i="pK">le projet</span>
   <h2 data-i="pT">Une communauté qui se retrouve autour du jeu</h2>
-  <p class="lead" data-i="pL"></p>
+  <p class="lead" data-i="pL">Deux fois par semestre, des étudiants loin de chez eux passent la nuit ensemble. Huit jeux qui font réfléchir, des équipes tirées au sort, des points qui se cumulent jusqu’à une finale devant tout le monde.</p>
   <div class="pillars" id="pillars"></div>
   <p class="note"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#E0452F"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g></svg><span data-i="pN"></span></p>
  </div>
- <div class="pic"><img src="assets/art-mokolo.jpg" alt="" loading="lazy"></div>
+ <div class="pic"><img src="assets/art-mokolo.jpg" alt="" loading="lazy" width="720" height="1080"></div>
 </div></section>
 
 <section class="band deep" id="echange"><div class="wrap">
@@ -319,7 +321,7 @@ document.querySelectorAll('.js-home').forEach(a=>{a.href=SITE+(a.dataset.h||'');
 if(EXT){['#pdf','#pdf2'].forEach(s=>{const a=$(s);a.href='https://sedsgd.github.io/wilbid_game_night/documents/proposition/Wilbid-dossier-partenariat.pdf';a.target='_blank';a.rel='noopener';a.removeAttribute('download')})}
 function apply(){const u=T[lang],en=lang==='en';document.documentElement.lang=lang;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=u[e.dataset.i];if(typeof v!=='string')return;if('html' in e.dataset)e.innerHTML=v;else e.textContent=v});
- $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',en?'Français':'English');
+ $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',u.langBtn+' · '+(en?'Français':'English'));
  $('#facts').innerHTML=u.facts.map(f=>`<div><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join('');
  $('#pillars').innerHTML=u.pillars.map(p=>`<div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
  $('#give').innerHTML=u.giveL.map(x=>`<li>${esc(x)}</li>`).join('');$('#get').innerHTML=u.getL.map(x=>`<li>${esc(x)}</li>`).join('');

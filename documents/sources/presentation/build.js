@@ -284,7 +284,7 @@ async function build() {
   }
 
   // 7. jeu fil rouge : Opération Kongossa
-  interlude(sec, { em: 'kongossa', kicker: 'Toute la nuit · 20h00 à 02h40', title: 'Opération Kongossa', titleLines: 1, accent: 'Le jeu fil rouge : missions secrètes',
+  interlude(sec, { em: 'kongossa', kicker: 'Toute la nuit · 20h00 à 02h40', title: 'Opération Kongossa', titleLines: 1, accent: 'Le jeu fil rouge : missions secrètes', art: FIL.art ? IMG.art('kongossa') : null,
     body: 'Dans ton enveloppe, 3 missions sur 3 autres joueurs. Pendant ce temps, 3 chasseurs te visent aussi.',
     notes: 'Opération Kongossa, le jeu de toute la nuit. Les enveloppes ont été distribuées à l’accueil (19h30). Les missions ouvrent maintenant (20h00) et se ferment à la fin des Feymen (02h40).' });
   {
