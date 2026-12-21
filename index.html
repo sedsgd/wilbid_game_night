@@ -10,8 +10,14 @@
 <meta property="og:image" content="https://sedsgd.github.io/wilbid_game_night/assets/hero.jpg">
 <meta property="og:url" content="https://sedsgd.github.io/wilbid_game_night/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sedsgd.github.io/wilbid_game_night/">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE  a party-night companion: confident, warm, readable in a dark room on a phone.
@@ -21,8 +27,8 @@
    TYPE   Syne 800 titles and numbers, Manrope text, Instrument Serif italic accents. LAYOUT sticky bar, hero, schedule, rulebooks, points; one page per game. */
 :root{
  --bg:#141E4A;--deep:#0D1538;--card:#1C2860;--indigo2:#2B3F9E;--ink:#F4F3EF;--mute:#B9C0E6;--line:rgba(244,243,239,.14);
- --kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--paper:#F4F3EF;--paper-ink:#141E4A;--paper-mute:#3A4270;--paper-line:#DAD8CF;
- --fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;
+ --kola:#E0452F;--kola-d:#CC3A24;--palm:#F2B705;--safou:#7A4FA3;--paper:#F4F3EF;--paper-ink:#141E4A;--paper-mute:#3A4270;--paper-line:#DAD8CF;
+ --fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;
  color-scheme:dark}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,7 +36,10 @@ html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid var(--palm);outline-offset:3px;border-radius:6px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--palm);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:30;padding:12px 18px;border-radius:99px;background:var(--palm);color:var(--bg);font-weight:800;text-decoration:none}
+.skip:focus{top:10px}
+p,li,td{text-wrap:pretty}
 h1,h2,h3{font-family:var(--fd);font-weight:800;letter-spacing:-.035em;margin:0;text-wrap:balance}
 h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .acc{font-family:var(--fa);font-style:italic;font-weight:400}
@@ -61,7 +70,6 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .dot-live{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--palm)}.dot-live[hidden]{display:none}
 .dot-live i{width:10px;height:10px;border-radius:50%;background:var(--kola);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:0!important;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px!important;padding-bottom:28px!important}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 22px var(--fd);letter-spacing:-.03em;min-height:44px}
 .nav{display:flex;align-items:center;gap:2px 18px;flex-wrap:wrap;font-weight:600;font-size:15px}
 .nav a{text-decoration:none;padding:10px 0}
@@ -114,7 +122,8 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .gcard.fin{background:linear-gradient(135deg,rgba(122,79,163,.45),var(--card));border-color:rgba(122,79,163,.9)}
 .gcard .top{display:flex;justify-content:space-between;align-items:flex-start}
 .gcard img{width:84px;height:84px;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.tag{font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;background:var(--kola);color:#fff;white-space:nowrap}
+.gcard .tag{color:#fff}
+.tag{font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;background:var(--kola-d);color:#fff;white-space:nowrap}
 .fin .tag{background:var(--safou)}
 .gcard b{font:800 22px/1.05 var(--fd);letter-spacing:-.02em}
 .gcard span{font-size:14px;color:var(--mute)}
@@ -123,7 +132,10 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 /* points */
 .pts{background:var(--deep)}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.box{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(28,40,96,.5)}
+.box{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(28,40,96,.5)}
+.box .end{margin-top:auto;margin-bottom:0}
+.box .kit{flex:1 1 150px;min-height:150px;margin:18px -24px -24px;border-radius:0 0 17px 17px;overflow:hidden;position:relative}
+.kit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:16% 34%}
 .box h3{font-size:22px;margin-bottom:12px}
 .box p{margin:0 0 10px;color:var(--mute)}
 .box ol{margin:0;padding-left:20px;color:var(--mute)}
@@ -136,14 +148,14 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .roles{display:grid;gap:10px;margin-top:4px}
 .role{display:flex;gap:12px;align-items:center;border-radius:12px;padding:12px 14px;font-size:14px}
 .role b{display:block;font:800 16px var(--fd)}
-.role.r{background:var(--kola);color:#fff}.role.j{background:var(--palm);color:var(--bg)}.role.w{background:var(--ink);color:var(--bg)}
+.role.r{background:var(--kola-d);color:#fff}.role.j{background:var(--palm);color:var(--bg)}.role.w{background:var(--ink);color:var(--bg)}
 
 /* game page */
 #game{display:none}
 body.g #game{display:block}body.g #home{display:none}
 .gp-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .gp-hero::before{content:"";position:absolute;inset:0;background:url(assets/pattern.jpg) center/420px auto;opacity:.12}
-.gp-hero .wrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-items:center;padding-top:40px;padding-bottom:40px}
+.gp-hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 40px;align-items:center;padding-top:40px;padding-bottom:40px}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:700;color:var(--mute);grid-column:1/-1}
 .back:hover{color:var(--palm)}
 .medal{width:clamp(140px,20vw,220px);height:clamp(140px,20vw,220px);border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -181,7 +193,23 @@ body.g #game{display:block}body.g #home{display:none}
 .tip{border-radius:18px;border:1px solid var(--line);padding:18px 20px;background:rgba(28,40,96,.5)}
 .tip .acc{font-size:20px;color:var(--palm);display:block;margin-bottom:4px}
 .tip p{margin:0;color:var(--mute)}
-.timer{justify-content:center}
+/* affiche du jeu : un détail dans le bandeau, l'affiche entière dans une visionneuse */
+.gp-hero.art{display:flex;align-items:center;min-height:clamp(320px,31vw,420px)}
+.gp-hero.art::before{opacity:.06}
+.gp-hero.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 42%,rgba(20,30,74,.8) 63%,rgba(20,30,74,.26) 87%,rgba(20,30,74,.06))}
+.gp-hero.art .wrap{width:100%}
+.gp-art{position:absolute;right:0;top:0;height:100%;width:min(62%,900px);object-fit:cover}
+.pbtn{position:absolute;z-index:2;right:max(5vw,18px);top:18px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(244,243,239,.6);background:rgba(13,21,56,.78);backdrop-filter:blur(6px);font-weight:800;font-size:14px}
+.pbtn:hover{border-color:var(--palm);color:var(--palm)}
+.pbtn svg{width:18px;height:18px}
+.lb{padding:0;border:0;background:transparent;color:var(--ink);max-width:min(92vw,560px);max-height:94vh;overflow:visible}
+.lb::backdrop{background:rgba(8,12,34,.86);backdrop-filter:blur(3px)}
+.lb figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.lb img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(94vh - 70px);margin:0 auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.lb figcaption .acc{font-size:20px;color:var(--palm)}
+.lb .x{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(244,243,239,.5);background:transparent;font-weight:800;font-size:14px}
+.lb .x:hover{border-color:var(--palm);color:var(--palm)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:24px;padding-bottom:56px}
 .pn a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px;border-radius:16px;border:1px solid var(--line);min-height:76px}
 .pn a:hover{border-color:var(--palm)}
@@ -192,7 +220,9 @@ body.g #game{display:block}body.g #home{display:none}
 
 footer{border-top:1px solid var(--line)}
 footer .pat{height:80px;background:url(assets/pattern.jpg) center 4%/auto 300% repeat-x;opacity:.55}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:40px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:20px;font-size:15px;color:var(--mute)}
+footer .copy{gap:8px 20px;padding-top:0;padding-bottom:28px;font-size:13px}
+footer .copy::before{content:"";flex:0 0 100%;height:1px;background:var(--line);margin-bottom:8px}
 footer b{font-family:var(--fd);color:var(--ink)}
 .flinks{display:flex;flex-wrap:wrap;gap:4px 22px}.flinks a{text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}.flinks a:hover{color:var(--palm)}
 .faq details{border-bottom:1px solid var(--paper-line)}
@@ -202,8 +232,9 @@ footer b{font-family:var(--fd);color:var(--ink)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:0 0 18px;color:var(--paper-mute);font-size:17px;max-width:62ch}
 
-@media(max-width:900px){.split,.gp-body{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:601px) and (max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .box:last-child{grid-column:1/-1}}
+@media(max-width:900px){.split,.gp-body{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.kit{flex:none;aspect-ratio:16/9}
+ .gp-hero.art{display:block;min-height:0;--pic:min(54vw,320px)}.gp-hero.art::after{display:none}.gp-art{position:relative;display:block;width:100%;height:var(--pic);-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}.gp-hero.art .wrap{margin-top:-34px;padding-top:0}.pbtn{top:14px}}
+@media(min-width:601px) and (max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .box:last-child{grid-column:1/-1}.cols .box:last-child .kit{aspect-ratio:3/1}}
 @media(max-width:860px){
  .menu-btn{display:inline-flex}
  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;align-items:stretch;gap:0;padding:6px max(5vw,18px) 18px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(0,0,0,.35)}
@@ -214,7 +245,8 @@ footer b{font-family:var(--fd);color:var(--ink)}
 }
 @media(min-width:1600px){.wrap{max-width:1400px}}
 @media(max-width:600px){
- .hero{min-height:0;align-items:flex-end}.hero img{width:100%;height:56%;opacity:.9}.hero::after{background:linear-gradient(0deg,var(--bg) 46%,rgba(20,30,74,.2) 80%)}.hero .wrap{padding-top:220px}
+ .hero{--pic:min(76vw,340px);min-height:0;display:block}.hero img{width:100%;height:var(--pic);object-position:62% 30%}.hero::after{background:linear-gradient(180deg,rgba(20,30,74,.1) 0,rgba(20,30,74,.2) calc(var(--pic) - 150px),var(--bg) calc(var(--pic) - 6px))}.hero .wrap{padding-top:calc(var(--pic) - 40px);padding-bottom:44px}
+ .hero .acc{text-shadow:0 1px 10px var(--bg),0 0 2px var(--bg)}
  .nav{gap:0 14px;font-size:14px}
  .sched a,.sched .row{grid-template-columns:60px 40px minmax(0,1fr);gap:10px}.sched .d{display:none}.sched .t{font-size:16px}.sched img,.sched .dot{width:40px;height:40px}
  .gp-hero .wrap{grid-template-columns:minmax(0,1fr)}.medal{width:120px;height:120px}
@@ -227,6 +259,7 @@ footer b{font-family:var(--fd);color:var(--ink)}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu" data-i="skip">Aller au contenu</a>
 <header class="bar"><div class="wrap">
  <a class="logo" href="#accueil"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg>wilbid</a>
  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><i class="bars" aria-hidden="true"><span></span><span></span><span></span></i><b data-i="menu">Menu</b></button>
@@ -241,15 +274,16 @@ footer b{font-family:var(--fd);color:var(--ink)}
  </nav>
 </div></header>
 
+<div id="contenu" tabindex="-1"></div>
 <main id="home">
  <section class="hero" id="accueil">
-  <img src="assets/hero.jpg" alt="">
+  <img src="assets/hero.jpg" srcset="assets/hero-960.jpg 960w, assets/hero.jpg 1536w" sizes="(max-width:700px) 300px, 100vw" width="1536" height="1024" alt="" fetchpriority="high">
   <div class="wrap"><div class="in">
    <div class="acc" data-i="kicker">Saison 1</div>
    <h1>Game<br>Night</h1>
-   <p data-i="lead"></p>
+   <p data-i="lead">Une nuit de stratégie, d’alliances et de bluff entre Camerounais de Bavière. Sept jeux, une finale, et une cagnotte pour le podium.</p>
    <div class="ctas"><a class="btn y" href="inscription.html" data-i="ctaReg">S’inscrire</a><a class="btn" href="#regles" data-i="cta1">Lire les règles</a></div>
-   <div class="facts" id="facts"></div>
+   <div class="facts" id="facts"><div><b>19h30 à 4h</b>la nuit</div><div><b>7 + 1</b>jeux et finale</div><div><b>15 à 20+</b>joueurs</div><div><b>8&nbsp;€</b>cotisation</div></div>
   </div></div>
  </section>
 
@@ -281,18 +315,18 @@ footer b{font-family:var(--fd);color:var(--ink)}
 </main>
 
 <main id="game"></main>
+<dialog class="lb" id="lb" aria-labelledby="lbT"><figure><img id="lbI" alt="" width="720" height="1080"><figcaption><span><span class="acc" data-i="posterK">l’affiche</span><br><b id="lbT"></b></span><button class="x" type="button" id="lbX" data-i="close">Fermer</button></figcaption></figure></dialog>
 
 <footer><div class="pat"></div><div class="wrap"><span><b>Wilbid</b> Game Night · Bamberg, Erlangen, Nürnberg<br><span data-i="foot"></span></span><nav class="flinks" aria-label="Liens"><a id="lPartners" href="#" data-i="partners">Devenir partenaire</a><a href="inscription.html" data-i="reg">Inscription</a><a href="avis.html" data-i="fb">Donner ton avis</a><a id="lApp" href="#" data-i="orga">Espace organisation</a><a href="legal.html#mentions" data-i="legal">Mentions légales</a><a href="legal.html#confidentialite" data-i="privacy">Confidentialité</a></nav></div><div class="wrap copy"><span>© <span class="yr">2026</span> Wilbid Game Night. <span data-i="rights">Tous droits réservés.</span></span><span data-i="madeIn">Fait avec soin en Franconie.</span></div></footer>
 
 <script src="data.js"></script>
-<script src="vendor/supabase.js"></script>
 <script>
 {
 const G=window.WB_GAMES,S=window.WB_SCHEDULE,TIMERS=window.WB_TIMERS,F=window.WB_FIL,ALL=F?[F,...G]:G;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KOLA=(f,h,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="${f}"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="${h}"/></svg>`;
 const UI={
-fr:{menu:'Menu',nav6:'Classement',liveT:'Classement en direct',liveOn:'en direct',liveNone:'Le classement s’affiche ici en direct pendant la soirée.',liveOff:'Classement de la dernière soirée',liveAfter:'Après',liveFinal:'finale',legal:'Mentions légales',privacy:'Confidentialité',rights:'Tous droits réservés.',madeIn:'Fait avec soin en Franconie.',nav1:'Programme',nav2:'Règles',nav3:'Points',nav4:'Minuteurs',nav5:'Questions',langBtn:'EN',langLbl:'Switch to English',kicker:'saison 1 · Ndop Nuit',
+fr:{menu:'Menu',skip:'Aller au contenu',title:'Wilbid Game Night',poster:'Voir l’affiche',posterOf:'Affiche du jeu',posterK:'l’affiche',close:'Fermer',kit:'Badges, livrets, jetons Kola et enveloppes de la soirée',nav6:'Classement',liveT:'Classement en direct',liveOn:'en direct',liveNone:'Le classement s’affiche ici en direct pendant la soirée.',liveOff:'Classement de la dernière soirée',liveAfter:'Après',liveFinal:'finale',legal:'Mentions légales',privacy:'Confidentialité',rights:'Tous droits réservés.',madeIn:'Fait avec soin en Franconie.',nav1:'Programme',nav2:'Règles',nav3:'Points',nav4:'Minuteurs',nav5:'Questions',langBtn:'EN',langLbl:'Switch to English',kicker:'saison 1 · Ndop Nuit',
  lead:'Une nuit de stratégie, d’alliances et de bluff entre Camerounais de Bavière. Sept jeux, une finale, et une cagnotte pour le podium.',
  cta1:'Lire les règles',cta2:'Voir le programme',facts:[['19h30 à 4h','la nuit'],['7 + 1','jeux et finale'],['15 à 20+','joueurs'],['8 €','cotisation']],
  schedT:'La nuit, heure par heure',schedL:'On commence par se rencontrer, on garde la stratégie lourde pour après le repas, et on finit par la finale.',
@@ -306,7 +340,7 @@ fr:{menu:'Menu',nav6:'Classement',liveT:'Classement en direct',liveOn:'en direct
  foot:'Questions et annonces dans le groupe WhatsApp',navReg:'S’inscrire',ctaReg:'S’inscrire à la soirée',reg:'Inscription',fb:'Donner ton avis',partners:'Devenir partenaire',orga:'Espace organisation',
  faqT:'Vos questions',faqL:'Tout ce qu’on nous demande avant la première soirée.',
  faq:[['Faut-il connaître les jeux avant de venir ?','Non. Le MJ explique chaque jeu avant de commencer, et toutes les règles sont sur ce site, en français et en anglais.'],['Combien ça coûte ?','8 € de cotisation, dont 5 € vont à la cagnotte des 3 premiers. Pour le repas, chacun apporte un plat ou une boisson.'],['Je ne connais personne, c’est un problème ?','Au contraire. Les équipes sont tirées au sort à chaque jeu et le Carrefour des Duos fait parler tout le monde avec presque tout le monde.'],['Faut-il rester toute la nuit ?','Tu peux arriver ou partir quand tu veux. Mais les points se cumulent : pour viser la finale, mieux vaut être là dès 20h.'],['Les Kola, c’est de l’argent ?','Non, ce sont des jetons de jeu. Ils servent à miser et à négocier, et chaque Kola restante vaut 1 point à la fin. Le seul argent réel est la cagnotte.'],['Où et quand a lieu la prochaine soirée ?','La date et le lieu sont annoncés dans le groupe WhatsApp, environ 3 semaines avant. Les inscriptions se font sur la page Inscription du site.']]},
-en:{menu:'Menu',nav6:'Leaderboard',liveT:'Live leaderboard',liveOn:'live',liveNone:'The leaderboard appears here live during the night.',liveOff:'Leaderboard from the last night',liveAfter:'After',liveFinal:'final',legal:'Legal notice',privacy:'Privacy',rights:'All rights reserved.',madeIn:'Made with care in Franconia.',nav1:'Schedule',nav2:'Rules',nav3:'Points',nav4:'Timers',nav5:'FAQ',langBtn:'FR',langLbl:'Passer en français',kicker:'season 1 · Ndop Night',
+en:{menu:'Menu',skip:'Skip to content',title:'Wilbid Game Night',poster:'See the poster',posterOf:'Poster for',posterK:'the poster',close:'Close',kit:'Badges, booklets, Kola chips and envelopes for the night',nav6:'Leaderboard',liveT:'Live leaderboard',liveOn:'live',liveNone:'The leaderboard appears here live during the night.',liveOff:'Leaderboard from the last night',liveAfter:'After',liveFinal:'final',legal:'Legal notice',privacy:'Privacy',rights:'All rights reserved.',madeIn:'Made with care in Franconia.',nav1:'Schedule',nav2:'Rules',nav3:'Points',nav4:'Timers',nav5:'FAQ',langBtn:'FR',langLbl:'Passer en français',kicker:'season 1 · Ndop Night',
  lead:'A night of strategy, alliances and bluff for Cameroonians in Bavaria. Seven games, one final, and a prize pot for the podium.',
  cta1:'Read the rules',cta2:'See the schedule',facts:[['7:30 pm to 4 am','the night'],['7 + 1','games and final'],['15 to 20+','players'],['€8','entry fee']],
  schedT:'The night, hour by hour',schedL:'We start by meeting each other, keep the heavy strategy for after dinner, and end with the final.',
@@ -320,6 +354,7 @@ en:{menu:'Menu',nav6:'Leaderboard',liveT:'Live leaderboard',liveOn:'live',liveNo
  foot:'Questions and announcements in the WhatsApp group',navReg:'Sign up',ctaReg:'Sign up for the night',reg:'Sign-up',fb:'Give feedback',partners:'Become a partner',orga:'Organisers’ area',
  faqT:'Your questions',faqL:'Everything people ask us before the first night.',
  faq:[['Do I need to know the games beforehand?','No. The game master explains each game before it starts, and every rule is on this site, in French and English.'],['How much does it cost?','An €8 entry fee, €5 of which goes to the prize pot for the top 3. For dinner, everyone brings a dish or a drink.'],['I don’t know anyone. Is that a problem?','Quite the opposite. Teams are drawn at random for every game, and Duos Crossroads gets everyone talking to almost everyone.'],['Do I have to stay all night?','Come and go as you like. But points add up over the night: to aim for the final, be there by 8 pm.'],['Are Kola real money?','No, they are game tokens. You use them to bid and haggle, and each Kola left is worth 1 point at the end. The only real money is the prize pot.'],['When and where is the next night?','The date and venue are announced in the WhatsApp group about 3 weeks ahead. Sign-ups happen on the website’s Sign-up page.']]}};
+if(window.WB_TYPO)window.WB_TYPO(UI);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const L=()=>UI[lang],tx=o=>o?(o[lang]||o.fr):'';
 const time=t=>lang==='fr'?t:(()=>{const [h,m]=t.split('h').map(Number);const hh=h%12||12;return hh+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')})();
@@ -329,21 +364,21 @@ const $=s=>document.querySelector(s);
 function renderHome(){
  $('#facts').innerHTML=L().facts.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
  $('#sched').innerHTML=S.map(s=>{const g=s.id&&G.find(x=>x.id===s.id);
-  if(g)return `<li><a href="#jeu-${g.id}"><span class="t">${time(s.at)}</span><img src="assets/em-${g.id}.jpg" alt=""><span><b>${esc(tx(g.name))}</b><small>${esc(lbl(g))} · ${esc(tx(g.kind))}</small></span><span class="d">${s.d}</span></a></li>`;
-  return `<li class="brk"><div class="row"><span class="t">${time(s.at)}</span>${s.img?`<img src="assets/em-${s.img}.jpg" alt="">`:'<i class="dot"></i>'}<span><b>${esc(tx(s))}</b></span><span class="d">${s.d}</span></div></li>`}).join('');
- $('#fil').innerHTML=F?`<a class="fil" href="#jeu-${F.id}"><img src="assets/em-${F.id}.jpg" alt=""><div><span class="tag">${esc(lbl(F))}</span><b>${esc(tx(F.name))}</b><p>${esc(tx(F.pitch))}</p></div><div class="meta"><span>${L().filNight}</span><span>${L().upto} ${F.max} PW</span></div></a>`:'';
- $('#games').innerHTML=G.map(g=>`<li><a class="gcard${g.fin?' fin':''}" href="#jeu-${g.id}"><div class="top"><img src="assets/em-${g.id}.jpg" alt=""><span class="tag">${esc(lbl(g))}</span></div><b>${esc(tx(g.name))}</b><span>${esc(tx(g.kind))}</span><div class="meta"><span>${g.dur} ${L().min}</span><span>${L().upto} ${g.max} PW</span></div></a></li>`).join('');
+  if(g)return `<li><a href="#jeu-${g.id}"><span class="t">${time(s.at)}</span><img src="assets/em-${g.id}.jpg" alt="" loading="lazy" decoding="async"><span><b>${esc(tx(g.name))}</b><small>${esc(lbl(g))} · ${esc(tx(g.kind))}</small></span><span class="d">${s.d}</span></a></li>`;
+  return `<li class="brk"><div class="row"><span class="t">${time(s.at)}</span>${s.img?`<img src="assets/em-${s.img}.jpg" alt="" loading="lazy" decoding="async">`:'<i class="dot"></i>'}<span><b>${esc(tx(s))}</b></span><span class="d">${s.d}</span></div></li>`}).join('');
+ $('#fil').innerHTML=F?`<a class="fil" href="#jeu-${F.id}"><img src="assets/em-${F.id}.jpg" alt="" loading="lazy" decoding="async"><div><span class="tag">${esc(lbl(F))}</span><b>${esc(tx(F.name))}</b><p>${esc(tx(F.pitch))}</p></div><div class="meta"><span>${L().filNight}</span><span>${L().upto} ${F.max} PW</span></div></a>`:'';
+ $('#games').innerHTML=G.map(g=>`<li><a class="gcard${g.fin?' fin':''}" href="#jeu-${g.id}"><div class="top"><img src="assets/em-${g.id}.jpg" alt="" loading="lazy" decoding="async"><span class="tag">${esc(lbl(g))}</span></div><b>${esc(tx(g.name))}</b><span>${esc(tx(g.kind))}</span><div class="meta"><span>${g.dur} ${L().min}</span><span>${L().upto} ${g.max} PW</span></div></a></li>`).join('');
  const u=L();
  $('#cols').innerHTML=`<div class="box"><h3>${u.c1T}</h3><p>${esc(u.c1P)}</p><ol>${u.c1.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
- <div class="box"><h3>${u.c2T}</h3><p>${esc(u.c2P)}</p><div class="big">90 €</div><div class="pod"><div class="p2"><b>2</b>27 €</div><div class="p1"><b>1</b>45 €</div><div class="p3"><b>3</b>18 €</div></div><p>${esc(u.c2N)}</p></div>
- <div class="box"><h3>${u.c3T}</h3><div class="roles">${u.roles.map(([c,a,b])=>`<div class="role ${c}">${KOLA(c==='r'?'#fff':c==='j'?'#141E4A':'#E0452F',c==='r'?'#E0452F':c==='j'?'#F2B705':'#F4F3EF',30)}<div><b>${esc(a)}</b>${esc(b)}</div></div>`).join('')}</div></div>`;
+ <div class="box"><h3>${u.c2T}</h3><p>${esc(u.c2P)}</p><div class="big">90\u00a0€</div><div class="pod"><div class="p2"><b>2</b>27\u00a0€</div><div class="p1"><b>1</b>45\u00a0€</div><div class="p3"><b>3</b>18\u00a0€</div></div><p class="end">${esc(u.c2N)}</p></div>
+ <div class="box"><h3>${u.c3T}</h3><div class="roles">${u.roles.map(([c,a,b])=>`<div class="role ${c}">${KOLA(c==='r'?'#fff':c==='j'?'#141E4A':'#E0452F',c==='r'?'#E0452F':c==='j'?'#F2B705':'#F4F3EF',30)}<div><b>${esc(a)}</b>${esc(b)}</div></div>`).join('')}</div><div class="kit"><img src="assets/flatlay.jpg" alt="${esc(u.kit)}" loading="lazy"></div></div>`;
 }
 
 function renderGame(id){
  const i=ALL.findIndex(x=>x.id===id),g=ALL[i],u=L();if(!g)return false;
  const pv=ALL[(i-1+ALL.length)%ALL.length],nx=ALL[(i+1)%ALL.length];
  const sc=tx(g.score);
- $('#game').innerHTML=`<section class="gp-hero"><div class="wrap">
+ $('#game').innerHTML=`<section class="gp-hero${g.art?' art':''}">${g.art?`<img class="gp-art" src="assets/art-${g.id}.jpg" alt="" style="object-position:${g.art}"><button class="pbtn" type="button" data-poster="${g.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>${u.poster}</button>`:''}<div class="wrap">
   <a class="back" href="#regles">← ${u.back}</a>
   <img class="medal" src="assets/em-${g.id}.jpg" alt="">
   <div><span class="tag">${esc(lbl(g))}</span><span class="acc">${esc(tx(g.kind))}</span><h1>${esc(tx(g.name))}</h1>
@@ -357,8 +392,9 @@ function renderGame(id){
    <div class="tip"><span class="acc">${u.tip}</span><p>${esc(tx(g.tip))}</p></div>
   </aside>
  </div>
- <div class="wrap pn"><a href="#jeu-${pv.id}"><img src="assets/em-${pv.id}.jpg" alt=""><span><small>${u.prev}</small><b>${esc(tx(pv.name))}</b></span></a><a class="nx" href="#jeu-${nx.id}"><span><small>${u.next}</small><b>${esc(tx(nx.name))}</b></span><img src="assets/em-${nx.id}.jpg" alt=""></a></div>`;
+ <div class="wrap pn"><a href="#jeu-${pv.id}"><img src="assets/em-${pv.id}.jpg" alt="" loading="lazy" decoding="async"><span><small>${u.prev}</small><b>${esc(tx(pv.name))}</b></span></a><a class="nx" href="#jeu-${nx.id}"><span><small>${u.next}</small><b>${esc(tx(nx.name))}</b></span><img src="assets/em-${nx.id}.jpg" alt="" loading="lazy" decoding="async"></a></div>`;
  document.body.classList.toggle('fin-on',!!g.fin);document.body.classList.toggle('fil-on',!!g.fil);
+ document.title=tx(g.name)+' · '+u.title;
  return true;
 }
 
@@ -368,6 +404,15 @@ const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded'
 mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+/* ---- visionneuse d'affiche ---- */
+const lb=$('#lb');
+$('#game').addEventListener('click',e=>{const b=e.target.closest('[data-poster]');if(!b)return;const g=ALL.find(x=>x.id===b.dataset.poster);if(!g)return;
+ $('#lbI').src=`assets/art-${g.id}.jpg`;$('#lbI').alt=L().posterOf+' '+tx(g.name);$('#lbT').textContent=lbl(g)+' · '+tx(g.name);
+ if(lb.showModal)lb.showModal();else window.open($('#lbI').src,'_blank','noopener')});
+$('#lbX').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+window.addEventListener('hashchange',()=>{if(lb.open)lb.close()});
+$('.skip').addEventListener('click',e=>{e.preventDefault();const t=$('#contenu');t.focus({preventScroll:true});t.scrollIntoView()});
 
 /* ---- classement public en direct (Supabase, lecture seule) ---- */
 let liveData=null,sb=null;
@@ -390,18 +435,18 @@ async function initLive(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
  }catch(e){renderLive()}
 }
-initLive();
+window.WB_initLive=initLive; /* appelé quand vendor/supabase.js est arrivé (ou a échoué) : le reste de la page ne l’attend pas */
 
 function route(){
  const h=location.hash.slice(1);
  if(h.startsWith('jeu-')&&renderGame(h.slice(4))){document.body.classList.add('g');window.scrollTo(0,0);return}
- document.body.classList.remove('g');
+ document.body.classList.remove('g');document.title=L().title;
  if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}
 }
 function applyLang(){
  const u=L();document.documentElement.lang=lang;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=u[e.dataset.i];if(typeof v==='string')e.textContent=v});
- const b=$('#lang');b.textContent=u.langBtn;b.setAttribute('aria-label',u.langLbl);
+ const b=$('#lang');b.textContent=u.langBtn;b.setAttribute('aria-label',u.langBtn+' · '+u.langLbl);
  const K=window.WB_LINKS,ext=!window.WB_LOCAL;
  const setL=(sel,href)=>{const a=$(sel);a.href=href;if(ext&&/^https?:/.test(href)){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target')}};
  setL('#lPartners',K.partners);setL('#lApp',K.app);renderLive();
@@ -412,7 +457,9 @@ function applyLang(){
 $('#lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';try{localStorage.setItem('wb-lang',lang)}catch(e){}applyLang()});
 window.addEventListener('hashchange',route);
 applyLang();route();
+document.querySelectorAll('.yr').forEach(e=>e.textContent=Math.max(2026,new Date().getFullYear()));
 }
 </script>
+<script src="vendor/supabase.js" async onload="WB_initLive()" onerror="WB_initLive()"></script>
 </body>
 </html>

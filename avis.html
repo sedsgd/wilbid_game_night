@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://sedsgd.github.io/wilbid_game_night/assets/hero.jpg">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="joueurs.css">
 </head>
@@ -19,13 +21,13 @@
  <nav class="nav" aria-label="Menu"><a class="pill js-home" href="index.html" data-h="#live" data-i="nBoard">Le classement</a><button class="pill" id="lang" type="button">EN</button></nav>
 </div></header>
 
-<section class="intro"><div class="wrap">
+<section class="intro" aria-labelledby="introT"><div class="wrap">
  <div>
   <span class="acc" data-i="kick">après la soirée</span>
-  <h1 data-i="h1">Alors, cette nuit ?</h1>
+  <h1 id="introT" data-i="h1">Alors, cette nuit ?</h1>
   <p data-i="lead">Une minute pour nous dire ce qui t’a plu et ce qu’on doit changer. C’est anonyme, sauf si tu signes.</p>
  </div>
- <ul class="keys" id="keys"></ul>
+ <ul class="keys" id="keys"><li><b>1&nbsp;min</b><span>trois questions, un commentaire si tu veux</span></li><li><b>anonyme</b><span>sauf si tu donnes ton prénom</span></li><li><b>lu</b><span>par toute l’équipe avant la prochaine nuit</span></li></ul>
 </div></section>
 
 <main class="main"><div class="wrap"><div class="formwrap">
@@ -94,6 +96,7 @@ en:{langBtn:'FR',nBoard:'Leaderboard',kick:'after the night',h1:'So, how was the
  offline:'This copy of the site cannot send feedback. Give your feedback on the live website: ',
  doneT:'Thank you!',doneL:'We read every comment before preparing the next night. See you soon.',doneBoard:'See the leaderboard',doneReg:'Sign up for the next one',
  rights:'All rights reserved.',site:'Website',reg:'Sign-up',priv:'Privacy'}};
+if(window.WB_TYPO)window.WB_TYPO(T);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const K=window.WB_LINKS||{},SITE=K.site||'index.html',EXT=/^https?:/.test(SITE);
 const LIVE='https://sedsgd.github.io/wilbid_game_night/avis.html';
@@ -104,7 +107,7 @@ const opt=(sel,list,cur)=>{sel.innerHTML='';list.forEach(([v,l])=>{const o=docum
 function apply(){const u=T[lang],tx=o=>o?(o[lang]||o.fr):'';document.documentElement.lang=lang;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=u[e.dataset.i];if(typeof v!=='string')return;if('html' in e.dataset)e.innerHTML=v;else e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=u[e.dataset.ph]||'');
- $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',lang==='en'?'Français':'English');
+ $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',u.langBtn+' · '+(lang==='en'?'Français':'English'));
  $('#keys').innerHTML='';u.keys.forEach(([b,s])=>{const li=document.createElement('li');const x=document.createElement('b');x.textContent=b;const y=document.createElement('span');y.textContent=s;li.append(x,y);$('#keys').append(li)});
  const r=val('rate');$('#stars').innerHTML='';u.rate.forEach((l,i)=>{const lb=document.createElement('label');const inp=document.createElement('input');inp.type='radio';inp.name='rate';inp.value=String(i+1);if(r===String(i+1))inp.checked=true;inp.setAttribute('aria-label',(i+1)+' – '+l);const s=document.createElement('span');s.innerHTML=`${i+1}<small></small>`;s.querySelector('small').textContent=l;lb.append(inp,s);$('#stars').append(lb)});
  const games=[['',u.none],...G.map(g=>[g.id,tx(g.name)])];opt($('#best'),games,$('#best').value);opt($('#worst'),games,$('#worst').value);

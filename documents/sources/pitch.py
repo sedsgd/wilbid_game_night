@@ -1,6 +1,12 @@
-import html
+"""Dossier de partenariat (8 diapositives 16:9) : écrit documents/proposition/index.html.
+
+    python3 documents/sources/pitch.py
+    node documents/sources/pdf.js proposition      # le PDF, 8 pages
+"""
+import html, os, re
 E = html.escape
-OUT = "/tmp/pitch/index.html"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "proposition", "index.html")
 KOLA = lambda fill, hole, size: f'<svg width="{size}" height="{size}" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="{fill}"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="{hole}"/></svg>'
 
 GAMES = [("mokolo","Le Marché de Mokolo","On troque pour réunir sa combinaison secrète. Le brise-glace."),
@@ -72,7 +78,7 @@ S.append(f'''<section class="slide light over">
 <h2>On se rencontre d'abord, on se trahit après le repas</h2>
 <div class="tl"><div class="bar"><i style="flex:3.25" class="c1"></i><i style="flex:1" class="c2"></i><i style="flex:3" class="c3"></i><i style="flex:1.25" class="c4"></i><i style="flex:.75" class="c5"></i></div>{tl}</div>
 <p class="lead w mt">De 19h30 à 4h environ, puis ambiance libre jusqu'au matin. Si la soirée prend du retard, on saute le Njangi sans casser le classement.</p>
-<img class="band" src="assets/flatlay.jpg" alt=""><div class="band-fade"></div>
+<img class="band" src="assets/flatlay.jpg" alt=""><div class="band-fade"></div><div class="band-shade"></div>
 {foot(6)}</section>''')
 
 S.append(f'''<section class="slide dark split">
@@ -81,7 +87,7 @@ S.append(f'''<section class="slide dark split">
 <h2>Ce que vous apportez, ce que vous y gagnez</h2>
 <div class="give"><div><h3>Vous pouvez apporter</h3><ul><li>Un lieu pour une nuit</li><li>Des lots ou une contribution à la cagnotte</li><li>Des boissons ou de la nourriture</li><li>L'impression des livrets, cartes et badges</li></ul></div>
 <div><h3>Vous y gagnez</h3><ul><li>Votre logo sur les badges, livrets et cartes</li><li>Une mention dans les annonces WhatsApp et Instagram</li><li>Un jeu ou la finale « présenté par » vous</li><li>Un lot remis en votre nom, et les photos de la soirée</li></ul></div></div>
-<p class="note">Aujourd'hui, la soirée tient sur 8 € de cotisation par joueur et 57 € de matériel. Chaque apport va directement à l'expérience des participants.</p>
+<p class="note">Aujourd'hui, la soirée tient sur 8 € de cotisation par joueur et 60 € de matériel. Chaque apport va directement à l'expérience des participants.</p>
 </div>
 <img class="side" src="assets/trone.jpg" alt="">
 {foot(7)}</section>''')
@@ -94,17 +100,34 @@ S.append(f'''<section class="slide light over">
 <div class="hl"><i>Partenaire de soirée</i><b>Le lieu, ou une contribution à la cagnotte</b><span>Votre logo sur les badges, le livret et le post Instagram, et un jeu présenté par vous.</span></div>
 <div><i>Partenaire de saison</i><b>Un soutien sur les 4 soirées de l'année</b><span>Tout ce qui précède, une page sur notre site, et la finale « Le Trône de Kola » à votre nom.</span></div>
 </div>
-<div class="ready"><b>Parlons-en</b><span>Nous adaptons chaque formule à ce que vous pouvez offrir. Écrivez-nous : delta98@yahoo.com, ou via sedsgd.github.io/wilbid_game_night/partenaires.html</span></div>
+<div class="ready"><b>Parlons-en</b><span>Nous adaptons chaque formule à ce que vous pouvez offrir. Écrivez-nous : <b style="font:inherit;font-weight:800">delta98@yahoo.com</b>, ou via sedsgd.github.io/wilbid_game_night/partenaires.html</span></div>
 <div class="pat"></div>
 {foot(8)}</section>''')
 
-css = open("/tmp/mjbuild/pitch.css").read()
-doc = f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+# Typographie française, comme sur le site : espace insécable dans « », avant : ; ! ? et entre un nombre et son unité.
+# Appliquée au contenu des diapositives seulement, jamais à la feuille de style.
+def nb(t):
+    t = t.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    t = re.sub(r' ([:;!?])', '\u00a0\\1', t)
+    return re.sub(r'(\d) (PW|Kola|€|min|h|%)(?![\wà-ÿ])', '\\1\u00a0\\2', t)
+
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E"
+# Lien de retour vers le site : relatif sur GitHub Pages et en local, vers la page publiée sinon. Masqué à l'impression.
+BACK_CSS = """
+.wb-back{position:fixed;top:12px;left:12px;z-index:9;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#141E4A;color:#F4F3EF;font:800 14px Manrope,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.wb-back:hover{background:#2B3F9E}
+@media print{.wb-back{display:none}}
+"""
+BACK = """<a class="wb-back" id="wbBack" href="../../index.html">← Wilbid</a>
+<script>{const l=location.protocol==='file:'||location.hostname.endsWith('github.io');if(!l){const a=document.getElementById('wbBack');a.href='https://claude.ai/artifact/2QtXWpNXxMSQ8yavfC1Kc6';a.target='_blank';a.rel='noopener'}}</script>"""
+
+css = open(os.path.join(HERE, "pitch.css"), encoding="utf-8").read()
+doc = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilbid Game Night, la proposition</title>
-FONTLINK
-<style>{css}</style></head><body>{"".join(S)}</body></html>'''
-doc = doc.replace('« ','« ').replace(' »',' »').replace(' ?',' ?').replace(' :',' :')
-import sys
-mode = sys.argv[1] if len(sys.argv)>1 else "local"
-link = '<link rel="stylesheet" href="fonts/fonts.css">' if mode=="local" else '<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">'
-open(OUT if mode=="local" else "/home/user/pitchweb/index.html","w").write(doc.replace("FONTLINK",link))
+<link rel="icon" href="{FAVICON}">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>{css}{BACK_CSS}</style></head><body>{nb("".join(S))}
+{BACK}
+</body></html>"""
+open(OUT, "w", encoding="utf-8").write(doc)
+print("slides", len(S), "->", os.path.normpath(OUT))

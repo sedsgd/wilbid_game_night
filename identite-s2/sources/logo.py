@@ -121,8 +121,8 @@ def main():
     for nom, kola, rayon, avec, usage in variantes:
         ecrire(nom, 64, 64, symbole(kola, rayon, avec), f"Wilbid saison 2, symbole ({usage})")
 
-    syne = police("Syne-800-normal-latin.woff2", 800)
-    manrope = police("Manrope-600-normal-latin.woff2", 600)
+    syne = police("Syne-var-latin.woff2", 800)
+    manrope = police("Manrope-var-latin.woff2", 600)
     gloock = police("Gloock-400-normal-latin.woff2")
 
     # Logo horizontal : symbole, « wilbid », puis « Game Night » et « saison 2 ».
