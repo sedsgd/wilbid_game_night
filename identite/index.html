@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilbid identité visuelle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;600&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,900&display=swap" rel="stylesheet">
+<!-- Polices hébergées avec la page (aucun appel à Google, comme le reste du site) -->
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE occasion : une soirée de jeux haut de gamme, présentée comme un dossier de studio
    IDEA trois planches de tendance, chacune imprimée comme le vrai objet (badge, livret, carte)
    PICTURE pour chaque direction : une couverture de livret, trois badges de rôle, un logo
    COLOUR chaque planche porte sa propre palette en aplat jusqu'aux bords ; le cadre reste neutre
-   TYPE Syne + Manrope pour le cadre (direction recommandée), chaque planche avec ses polices
+   TYPE Syne + Manrope pour le cadre (direction retenue), chaque planche avec ses polices
    LAYOUT bandeau d'intro, puis une bande pleine largeur par direction : maquettes à gauche, fiche à droite */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1233);--ink:light-dark(#111327,#eef0fb);--mute:light-dark(#4b4f6b,#b8bddc);--line:light-dark(#dfe1ee,#283068)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -109,7 +108,7 @@ p{margin:0 0 12px;max-width:68ch}
 <div>
 <h1>Wilbid Game Night, l'identité de la saison</h1>
 <p>Trois directions complètes pour habiller le site bilingue, les livrets de règles, les badges et les cartes. Chacune a sa palette, ses polices gratuites, son style d'illustration et son logo, et toutes s'impriment pour pas cher.</p>
-<p>Ma recommandation : <b style="color:var(--ink)">Ndop Nuit</b>. Elle vient d'un tissu camerounais précis, elle colle à une soirée qui dure jusqu'à 4h, et elle s'imprime aussi bien en noir et blanc qu'en couleur.</p>
+<p>Le choix s'est porté sur <b style="color:var(--ink)">Ndop Nuit</b> pour la saison 1. Elle vient d'un tissu camerounais précis, elle colle à une soirée qui dure jusqu'à 4h, et elle s'imprime aussi bien en noir et blanc qu'en couleur. Cette page garde les trois pistes telles qu'elles ont été présentées.</p>
 <nav class="nav" aria-label="Directions"><a href="#ndop-nuit">Ndop Nuit</a><a href="#toghu-velours">Toghu Velours</a><a href="#code-du-chef">Code du Chef</a><a href="#verdict">Le choix</a></nav>
 </div>
 <div class="strips" id="strips"></div>
@@ -145,12 +144,12 @@ p{margin:0 0 12px;max-width:68ch}
 <div>
 <div class="web"><div class="bar"><i></i><i></i><i></i></div><div class="fig"><svg id="webmock" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Maquette de la page d'accueil du site en direction Ndop Nuit"></svg></div></div>
 <p class="note" style="margin-top:8px">Maquette de l'accueil du site, en mode nuit. Noms et scores d'exemple.</p>
-<h3 style="margin-top:24px">Prochaines étapes</h3>
+<h3 style="margin-top:24px">Ce qui a suivi</h3>
 <ol class="steps">
-<li>Tu valides une direction (ou un mélange, par exemple la palette Ndop avec les pictos du Code du Chef pour le Jeu 6).</li>
-<li>Je dessine les 8 emblèmes et le logo final en SVG.</li>
-<li>Je prépare les gabarits à imprimer : badges 54 × 86 mm, livrets A5, cartes 63 × 88 mm.</li>
-<li>Le site reprend les mêmes couleurs et polices quand on le construira.</li>
+<li>Ndop Nuit a été retenue pour la saison 1, avec son logo aux quatre noix de kola.</li>
+<li>Les emblèmes des jeux, le visuel clé, le motif et trois affiches ont été illustrés. Les originaux sont dans le fichier Figma de la saison.</li>
+<li>Le site, les minuteurs, le dossier du maître du jeu et la présentation du jour J portent ces couleurs et ces polices.</li>
+<li>La piste Toghu n'est pas perdue : elle a servi de point de départ à l'identité de la saison 2.</li>
 </ol>
 </div>
 </div>
@@ -216,7 +215,7 @@ const logoBg={'ndop-nuit':'#0d1538','toghu-velours':'#1a1316','code-du-chef':'#f
 document.getElementById('boards').innerHTML=D.map(d=>`
 <section class="band board" id="${d.id}" style="background:${d.bg};--bc:${d.ink}">
 <div class="wrap">
-<div class="bhead"><div><h2 style="font-family:${d.fd},sans-serif;font-weight:${d.fdw};${d.id==='code-du-chef'?'font-stretch:125%;':''}">${esc(d.name)}</h2><p>${esc(d.pitch)}</p></div>${d.rec?'<span class="tag" style="background:#e0452f;color:#fff">Recommandée</span>':''}</div>
+<div class="bhead"><div><h2 style="font-family:${d.fd},sans-serif;font-weight:${d.fdw};${d.id==='code-du-chef'?'font-stretch:125%;':''}">${esc(d.name)}</h2><p>${esc(d.pitch)}</p></div>${d.rec?'<span class="tag" style="background:#e0452f;color:#fff">Retenue</span>':''}</div>
 <div class="mocks">
 <div class="cover">${cover[d.id]()}</div>
 <div><div class="badges">${[0,1,2].map(i=>`<div class="badge">${badge(d,i)}</div>`).join('')}</div>
@@ -243,7 +242,7 @@ const strip={
 'toghu-velours':`<rect width="200" height="400" fill="url(#velvet)"/>${rays(100,160,24,90,40,['#d7263d','#f5b700','#f46036','#1f9d55','#fbf6ef'],3)}${ring(100,160,96,'#f5b700',2)}`,
 'code-du-chef':(()=>{let g='<rect width="200" height="400" fill="url(#grid)"/>';const s=['p-masque','p-tamtam','p-elephant','p-lion','p-case','p-cabosse'],c=['#111','#1f5bd8','#111','#e5322d','#111','#00875a'];for(let i=0;i<12;i++)g+=`<use href="#${s[i%6]}" x="${22+(i%3)*56}" y="${24+Math.floor(i/3)*82}" width="44" height="44" fill="${c[(i+Math.floor(i/3))%6]}"/>`;return g})()
 };
-document.getElementById('strips').innerHTML=D.map(d=>`<a href="#${d.id}"><svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${strip[d.id]}</svg><span>${esc(d.name)}${d.rec?', recommandée':''}</span></a>`).join('');
+document.getElementById('strips').innerHTML=D.map(d=>`<a href="#${d.id}"><svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${strip[d.id]}</svg><span>${esc(d.name)}${d.rec?', retenue':''}</span></a>`).join('');
 
 const scores=[['Nadège',41],['Junior B.',37],['Carine',33],['Ulrich',29],['Michelle',26]];
 document.getElementById('webmock').innerHTML=`<rect width="640" height="400" fill="#141e4a"/><rect width="640" height="40" fill="#0d1538"/><use href="#kola" x="18" y="10" width="20" height="20" fill="#f2b705" style="--hole:#0d1538"/><text x="46" y="26" fill="#f4f3ef" style="${tc}:Syne;font-weight:800;font-size:16px">wilbid</text>${['Programme','Règles','Classement','Badges'].map((t,i)=>`<text x="${250+i*82}" y="25" fill="${i===2?'#f2b705':'#b9c0e6'}" style="${tc}:Manrope;font-weight:600;font-size:12px">${t}</text>`).join('')}<rect x="582" y="12" width="44" height="18" rx="9" fill="none" stroke="#b9c0e6"/><text x="604" y="25" text-anchor="middle" fill="#f4f3ef" style="${tc}:Manrope;font-weight:800;font-size:10px">FR / EN</text>

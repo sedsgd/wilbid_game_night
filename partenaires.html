@@ -141,10 +141,11 @@ h2{font-size:clamp(28px,3.8vw,48px);line-height:1.02}
 /* footer */
 footer{border-top:1px solid var(--line)}
 footer .pat{height:80px;background:url(assets/pattern.jpg) center 4%/auto 300% repeat-x;opacity:.55}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:20px;font-size:15px;color:var(--mute)}
 footer b{font-family:var(--fd);color:var(--ink)}
 .flinks{display:flex;flex-wrap:wrap;gap:4px 22px}.flinks a{text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}.flinks a:hover{color:var(--palm)}
-footer .copy{border-top:1px solid var(--line);padding-top:16px;font-size:13px}
+footer .copy{gap:8px 20px;padding-top:0;padding-bottom:28px;font-size:13px}
+footer .copy::before{content:"";flex:0 0 100%;height:1px;background:var(--line);margin-bottom:8px}
 /* responsive */
 @media(max-width:1000px){.formulas{grid-template-columns:minmax(0,1fr);max-width:560px}.night{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){
@@ -193,7 +194,7 @@ footer .copy{border-top:1px solid var(--line);padding-top:16px;font-size:13px}
   <div class="pillars" id="pillars"></div>
   <p class="note"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#E0452F"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g></svg><span data-i="pN"></span></p>
  </div>
- <div class="pic"><img src="assets/mokolo.jpg" alt="" loading="lazy"></div>
+ <div class="pic"><img src="assets/art-mokolo.jpg" alt="" loading="lazy"></div>
 </div></section>
 
 <section class="band deep" id="echange"><div class="wrap">
@@ -215,7 +216,7 @@ footer .copy{border-top:1px solid var(--line);padding-top:16px;font-size:13px}
 
 <section class="band" id="nuit"><div class="wrap">
  <span class="kick" style="color:var(--palm)" data-i="nK">ce que vivent les invités</span>
- <h2 data-i="nT">Une nuit, huit jeux, une finale</h2>
+ <h2 data-i="nT">Une nuit, sept jeux, une finale</h2>
  <p class="lead" style="color:#DCDFF0" data-i="nL"></p>
  <div class="night">
   <ol class="tl" id="tl"></ol>
@@ -264,13 +265,13 @@ fr:{langBtn:'EN',nProg:'Programme',nRules:'Règles',nForm:'Formules',nContact:'N
  gK:'le partenariat',gT:'Ce que vous apportez, ce que vous y gagnez',give:'Vous pouvez apporter',get:'Vous y gagnez',
  giveL:['Un lieu pour une nuit','Des lots ou une contribution à la cagnotte','Des boissons ou de la nourriture','L’impression des livrets, cartes et badges'],
  getL:['Votre logo sur les badges, livrets et cartes','Une mention dans nos annonces WhatsApp et Instagram','Un jeu ou la finale « présenté par » vous','Un lot remis en votre nom, et les photos de la soirée'],
- budget:'Aujourd’hui, la soirée tient sur <b>8 € de cotisation par joueur</b> et <b>57 € de matériel</b>. Chaque apport va directement à l’expérience des participants.',
+ budget:'Aujourd’hui, la soirée tient sur <b>8 € de cotisation par joueur</b> et <b>60 € de matériel</b>. Chaque apport va directement à l’expérience des participants.',
  fK:'les formules',fT:'Trois façons de nous accompagner',fC:'Aucune formule ne vous correspond ? Dites-nous ce que vous pouvez offrir, nous l’adaptons.',
  formulas:[{id:'ami',k:'Ami de la soirée',t:'Un lot, des boissons ou de la nourriture',l:['Votre nom cité à l’annonce','Un merci pendant la soirée']},
   {id:'soiree',k:'Partenaire de soirée',t:'Le lieu, ou une contribution à la cagnotte',l:['Votre logo sur les badges, le livret et le post Instagram','Un jeu « présenté par » vous','Un lot remis en votre nom'],star:'Le plus complet pour une soirée'},
   {id:'saison',k:'Partenaire de saison',t:'Un soutien sur les 4 soirées de l’année',l:['Tout ce qui précède, à chaque soirée','Une place sur notre site','La finale « Le Trône de Kola » à votre nom']}],
  pick:'Choisir cette formule',other:'Autre chose / je ne sais pas encore',
- nK:'ce que vivent les invités',nT:'Une nuit, huit jeux, une finale',nL:'Des règles originales inspirées du pays : la tontine devient un jeu d’enchères, les feymen deviennent des rôles cachés, et la kola sert de monnaie toute la nuit.',
+ nK:'ce que vivent les invités',nT:'Une nuit, sept jeux, une finale',nL:'Des règles originales inspirées du pays : la tontine devient un jeu d’enchères, les feymen deviennent des rôles cachés, et la kola sert de monnaie toute la nuit.',
  tl:[['19h30','Accueil, badges et kola'],['20h00','Jeux de rencontre : Mokolo, Qui est qui, Njangi, Duos'],['22h45','Repas, chacun apporte un plat'],['23h45','Jeux de stratégie : Wouri, Code du Chef, Feymen'],['02h45','Classement'],['03h00','La finale à 4, devant tout le monde',1],['03h30','Remise des gains, photo et ambiance']],
  cK:'parlons-en',cT:'Proposer un partenariat',cL:'Laissez-nous vos coordonnées et quelques mots. L’équipe d’organisation vous répond sous une semaine.',
  steps:[['Vous nous écrivez','avec ce que vous aimeriez apporter.'],['On en parle','par téléphone ou autour d’un café, à Bamberg, Erlangen ou Nürnberg.'],['On s’engage par écrit','votre visibilité et notre engagement, sur une page simple.']],
@@ -291,13 +292,13 @@ en:{langBtn:'FR',nProg:'Schedule',nRules:'Rules',nForm:'Packages',nContact:'Cont
  gK:'the partnership',gT:'What you bring, what you get',give:'You can bring',get:'What you get',
  giveL:['A venue for one night','Prizes or a contribution to the prize pot','Drinks or food','Printing of the booklets, cards and badges'],
  getL:['Your logo on badges, booklets and cards','A mention in our WhatsApp and Instagram announcements','A game or the final “presented by” you','A prize handed over in your name, and the photos of the night'],
- budget:'Today the night runs on <b>an €8 fee per player</b> and <b>€57 of materials</b>. Every contribution goes straight into the guests’ experience.',
+ budget:'Today the night runs on <b>an €8 fee per player</b> and <b>€60 of materials</b>. Every contribution goes straight into the guests’ experience.',
  fK:'packages',fT:'Three ways to support us',fC:'None of these fits? Tell us what you can offer and we will adapt.',
  formulas:[{id:'ami',k:'Friend of the night',t:'A prize, drinks or food',l:['Your name in the announcement','A thank-you during the night']},
   {id:'soiree',k:'Night partner',t:'The venue, or a contribution to the prize pot',l:['Your logo on the badges, booklet and Instagram post','A game “presented by” you','A prize handed over in your name'],star:'The full package for one night'},
   {id:'saison',k:'Season partner',t:'Support for all 4 nights of the year',l:['All of the above, every night','A spot on our website','The final, “The Kola Throne”, in your name']}],
  pick:'Choose this package',other:'Something else / not sure yet',
- nK:'what guests experience',nT:'One night, eight games, one final',nL:'Original rules inspired by home: the tontine becomes an auction game, the feymen become hidden roles, and kola nuts are the currency all night.',
+ nK:'what guests experience',nT:'One night, seven games, one final',nL:'Original rules inspired by home: the tontine becomes an auction game, the feymen become hidden roles, and kola nuts are the currency all night.',
  tl:[['7:30 pm','Welcome, badges and kola'],['8:00 pm','Ice-breakers: Mokolo, Who’s who, Njangi, Duos'],['10:45 pm','Dinner, everyone brings a dish'],['11:45 pm','Strategy games: Wouri, Chief’s Code, Feymen'],['2:45 am','Rankings'],['3:00 am','The final for 4, in front of everyone',1],['3:30 am','Prizes, photo and party']],
  cK:'let’s talk',cT:'Propose a partnership',cL:'Leave your details and a few words. The organising team will reply within a week.',
  steps:[['You write to us','with what you would like to bring.'],['We talk','by phone or over a coffee, in Bamberg, Erlangen or Nürnberg.'],['We put it in writing','your visibility and our commitment, on one simple page.']],
@@ -308,6 +309,7 @@ en:{langBtn:'FR',nProg:'Schedule',nRules:'Rules',nForm:'Packages',nContact:'Cont
  eName:'Please enter your name.',eMail:'Please enter a valid email address.',eNet:'Sending failed. Please try again in a moment',eMailto:', or write to us directly by email.',
  mailto:'Your email app opens with the request ready to send.',noForm:'The form works on the live website: ',
  fSite:'Website',fLeg:'Legal notice',fPriv:'Privacy',rights:'All rights reserved.',madeIn:'Made with care in Franconia.',subj:'Wilbid Game Night partnership'}};
+if(window.WB_TYPO)window.WB_TYPO(T);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const K=window.WB_LINKS||{},SITE=K.site||'index.html',EXT=/^https?:/.test(SITE);
 const LIVE='https://sedsgd.github.io/wilbid_game_night/partenaires.html';

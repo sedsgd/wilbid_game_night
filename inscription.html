@@ -99,7 +99,7 @@ const $=s=>document.querySelector(s);
 const T={
 fr:{langBtn:'EN',nRules:'Les règles',kick:'inscription',h1:'Réserve ta place pour la nuit.',lead:'Deux minutes pour t’inscrire. Tes réponses aident le MJ à préparer les équipes, les badges et le jeu « Qui est qui ? ».',
  night:'Inscriptions ouvertes pour la prochaine soirée',
- keys:[['19h30','accueil, jusqu’à 4h environ'],['8 €','de cotisation, dont 5 € pour la cagnotte'],['1 plat','ou une boisson pour le repas partagé'],['8 jeux','et une finale à 4, devant tout le monde']],
+ keys:[['19h30','accueil, jusqu’à 4h environ'],['8 €','de cotisation, dont 5 € pour la cagnotte'],['1 plat','ou une boisson pour le repas partagé'],['8 jeux','dont une finale à 4, devant tout le monde']],
  s1:'Toi',s1L:'Le prénom sert pour ton badge et le classement de la soirée.',first:'Prénom',origin:'Ville d’origine',originPh:'Par ex. Bamenda, Douala, Dschang',opt:'(facultatif)',
  lives:'Tu habites à',livesO:[['Bamberg','Bamberg'],['Erlangen','Erlangen'],['Nürnberg','Nürnberg'],['Fürth','Fürth'],['autre','Ailleurs']],
  gender:'Genre',genderL:'(seulement pour équilibrer les équipes)',genderO:[['F','Femme'],['H','Homme'],['','Je préfère ne pas dire']],
@@ -120,7 +120,7 @@ fr:{langBtn:'EN',nRules:'Les règles',kick:'inscription',h1:'Réserve ta place p
  rights:'Tous droits réservés.',site:'Le site',fb:'Donner ton avis',priv:'Confidentialité'},
 en:{langBtn:'FR',nRules:'The rules',kick:'sign-up',h1:'Save your spot for the night.',lead:'Two minutes to sign up. Your answers help the game master prepare the teams, the badges and the “Who is who?” game.',
  night:'Sign-ups are open for the next night',
- keys:[['7:30 pm','welcome, until about 4 am'],['€8','fee, €5 of it goes to the prize pot'],['1 dish','or a drink for the shared dinner'],['8 games','and a final for 4, in front of everyone']],
+ keys:[['7:30 pm','welcome, until about 4 am'],['€8','fee, €5 of it goes to the prize pot'],['1 dish','or a drink for the shared dinner'],['8 games','including a final for 4, in front of everyone']],
  s1:'You',s1L:'Your first name goes on your badge and on the night’s leaderboard.',first:'First name',origin:'Home town',originPh:'E.g. Bamenda, Douala, Dschang',opt:'(optional)',
  lives:'You live in',livesO:[['Bamberg','Bamberg'],['Erlangen','Erlangen'],['Nürnberg','Nürnberg'],['Fürth','Fürth'],['autre','Somewhere else']],
  gender:'Gender',genderL:'(only to balance the teams)',genderO:[['F','Woman'],['H','Man'],['','Prefer not to say']],
@@ -139,6 +139,7 @@ en:{langBtn:'FR',nRules:'The rules',kick:'sign-up',h1:'Save your spot for the ni
  offline:'This copy of the site cannot send sign-ups. Sign up on the live website: ',
  doneT:n=>`You’re in, ${n}!`,doneL:'See you at 7:30 pm, with the €8 fee and your dish. The exact place and time are announced in the WhatsApp group.',doneRules:'Read the rules',again:'Sign up someone else',
  rights:'All rights reserved.',site:'Website',fb:'Give feedback',priv:'Privacy'}};
+if(window.WB_TYPO)window.WB_TYPO(T);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const K=window.WB_LINKS||{},SITE=K.site||'index.html',EXT=/^https?:/.test(SITE);
 const LIVE='https://sedsgd.github.io/wilbid_game_night/inscription.html';

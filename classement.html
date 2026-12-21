@@ -457,6 +457,7 @@ en:{sub:'leaderboard',t1:'Players',t7:'Kongossa',kgT:'Operation Kongossa',kgL:'T
  cDown:'The online database is not answering. Try again in a moment.',retry:'Try again',logout:'Sign out',loggedOut:'Signed out',
  lkWhyC:'The public leaderboard updates by itself on the website. Only organiser accounts can change the night.',lkScreenC:'See the public leaderboard',
  sync:{off:'Offline',ok:'Synced',saving:'Saving…',err:'No network, retrying'},newOk:'New night created'}};
+if(window.WB_TYPO)window.WB_TYPO(UI);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const L=()=>UI[lang],tx=o=>o?(o[lang]||o.fr):'';
 
@@ -597,7 +598,7 @@ function kgScore(){
 }
 const kgName=id=>st.players.find(p=>p.id===id)?.name||'?';
 const kgTask=x=>{const b=FIL.bank[x.k][x.i]||['',''];return lang==='en'?b[1]:b[0]};
-const kgQuote=t=>lang==='en'?'“'+t+'”':'« '+t+' »';
+const kgQuote=t=>lang==='en'?'“'+t+'”':'«\u00a0'+t+'\u00a0»';
 function renderKg(){
  const u=L(),kg=st.kg;
  const btn=$('#kgDraw');btn.textContent=kgArm?u.kgSure:kg?u.kgRedraw:u.kgDraw;btn.classList.toggle('red',!!kgArm);btn.disabled=ranked().length<4;$('#kgPrint').disabled=!kg;
@@ -803,6 +804,7 @@ function applyLang(){const u=L();document.documentElement.lang=lang;document.que
 $('#lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';try{localStorage.setItem('wb-lang',lang)}catch(e){}applyLang()});
 window.addEventListener('hashchange',route);
 route();applyLang();
+document.querySelectorAll('.yr').forEach(e=>e.textContent=Math.max(2026,new Date().getFullYear()));
 }
 </script>
 </body>

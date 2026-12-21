@@ -94,6 +94,7 @@ en:{langBtn:'FR',nBoard:'Leaderboard',kick:'after the night',h1:'So, how was the
  offline:'This copy of the site cannot send feedback. Give your feedback on the live website: ',
  doneT:'Thank you!',doneL:'We read every comment before preparing the next night. See you soon.',doneBoard:'See the leaderboard',doneReg:'Sign up for the next one',
  rights:'All rights reserved.',site:'Website',reg:'Sign-up',priv:'Privacy'}};
+if(window.WB_TYPO)window.WB_TYPO(T);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const K=window.WB_LINKS||{},SITE=K.site||'index.html',EXT=/^https?:/.test(SITE);
 const LIVE='https://sedsgd.github.io/wilbid_game_night/avis.html';

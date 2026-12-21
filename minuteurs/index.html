@@ -12,7 +12,7 @@
    IDEA: the game's emblem is a ndop medallion; its stitched diamond border unpicks itself as time runs out.
    PICTURE: the emblem inside a ring of 60 ndop diamonds, beside giant Syne digits, on a deep indigo cloth.
    COLOUR and TYPE: indigo field, chalk white, palm yellow for the last minute, kola red for the last seconds. Syne, Manrope, Instrument Serif.
-   LAYOUT: home = night schedule with hanging times; timer = medallion left, digits right, phase track and controls at the foot. */
+   LAYOUT: home = the night's schedule in two columns, before and after dinner; timer = medallion left, digits right, phase track and controls at the foot. */
 :root{color-scheme:dark;--indigo:#141E4A;--deep:#0D1538;--indigo2:#2B3F9E;--chalk:#F4F3EF;--kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--mute:#B9C0E6;--line:rgba(244,243,239,.16);
 --fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;--accent:var(--chalk)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -33,14 +33,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--palm);outline-offse
 .h-head .acc{font-size:clamp(20px,2.2vw,28px)}
 .h-head h1{font:800 clamp(36px,5.4vw,76px)/.95 var(--fd);letter-spacing:-.045em;margin:8px 0 14px;text-wrap:balance}
 .h-head p{color:var(--mute);max-width:640px;margin:0;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;list-style:none;margin:0;padding:0}
-.tile{width:100%;display:grid;grid-template-columns:auto 84px minmax(0,1fr);align-items:center;gap:16px;text-align:left;padding:14px 18px 14px 14px;border-radius:20px;background:rgba(13,21,56,.7);border:1px solid var(--line);transition:transform .25s,background .25s,border-color .25s;min-height:112px}
-.tile:hover{transform:translateY(-3px);background:var(--deep);border-color:rgba(242,183,5,.6)}
-.tile .t{font:800 15px var(--fd);color:var(--palm);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em;white-space:nowrap}
-.tile img{width:84px;height:84px;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+/* la nuit sur deux colonnes : avant le repas à gauche, après à droite */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:12px 20px;list-style:none;margin:0;padding:0;max-width:1500px}
+.grid li{display:grid}
+.tile{width:100%;display:grid;grid-template-columns:76px 68px minmax(0,1fr) auto;align-items:center;gap:2px 18px;text-align:left;padding:12px 22px 12px 20px;border-radius:20px;background:rgba(13,21,56,.7);border:1px solid var(--line);transition:transform .25s,background .25s,border-color .25s;min-height:94px}
+.tile:hover{transform:translateY(-2px);background:var(--deep);border-color:rgba(242,183,5,.6)}
+.tile .t{font:800 21px var(--ft);font-variant-numeric:tabular-nums;color:var(--palm);letter-spacing:-.01em;white-space:nowrap}
+.tile img{width:68px;height:68px;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .tile small{display:block;font-weight:700;font-size:13px;color:var(--mute)}
-.tile b{display:block;font:800 20px/1.1 var(--fd);letter-spacing:-.025em;margin:3px 0 4px}
-.tile span{font-size:14px;color:var(--mute)}
+.tile b{display:block;font:800 clamp(18px,1.55vw,23px)/1.1 var(--fd);letter-spacing:-.025em;margin:3px 0 2px;text-wrap:balance}
+.tile .m{font-size:14px;font-weight:600;color:var(--mute);text-align:right;white-space:nowrap;line-height:1.35}
+.tile .m i{font-style:normal;display:block;color:var(--chalk);font-weight:800;font-size:16px}
 .tile.brk{background:transparent;border-style:dashed}
 .tile.fin{border-color:rgba(122,79,163,.9);background:linear-gradient(135deg,rgba(122,79,163,.35),rgba(13,21,56,.7))}
 .keys{margin-top:26px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
@@ -133,7 +136,9 @@ body.idle .foot,body.idle .t-top .tools{opacity:0}body.idle{cursor:none}
  .digits{font-size:clamp(72px,22vw,240px);margin-left:0}
  .seg span{display:none}.t-game b{display:none}
 }
-@media (max-width:600px){.cb{height:48px;padding:0 14px}.cb.go{height:56px;padding:0 22px}.cb .lbl{display:none}.tile{grid-template-columns:auto 64px minmax(0,1fr)}.tile img{width:64px;height:64px}}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+@media (max-width:600px){.cb{height:48px;padding:0 14px}.cb.go{height:56px;padding:0 22px}.cb .lbl{display:none}
+ .tile{grid-template-columns:58px 54px minmax(0,1fr);gap:0 12px;padding:12px 14px}.tile .t{font-size:17px;grid-row:1/span 2}.tile img{width:54px;height:54px;grid-row:1/span 2}.tile .m{grid-column:3;text-align:left}.tile .m i{display:inline;font-size:14px;color:var(--mute);font-weight:600}.tile .m i::after{content:" · "}.tile .m i:only-child::after{content:""}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .acc::first-letter,.kick::first-letter,.kicker::first-letter{text-transform:uppercase}
 </style>
@@ -286,8 +291,13 @@ document.querySelectorAll('.js-org').forEach(a=>{a.href=ORG;if(EXT){a.target='_b
 const I18N={
  fr:{site:'Le site',org:'Organisation',rights:'Tous droits réservés.',legal:'Mentions légales',rules:'Règles du jeu',kick:'saison 1 · Ndop Nuit',title:'Les minuteurs de la nuit',lead:'Un minuteur par jeu, pensé pour le projecteur. Chaque jeu enchaîne ses phases tout seul, prévient à 5 minutes et à 1 minute, et sonne à la fin.',start:'Démarrer',pause:'Pause',resume:'Reprendre',prev:'Phase',next:'Phase',reset:'Recommencer',auto:'Enchaîner les phases',then:'Ensuite',endGame:'Fin du jeu dans',last:'Dernière phase',game:'Jeu',final:'Finale',brk:'Pause',over:'Temps écoulé !',again:'Rejouer',home:'Tous les minuteurs',left:'Plus que',min:'minutes',one:'Dernière minute',phases:'phases',of:'sur',done:'est terminé',keys:[['1 – 8','ouvrir un jeu'],['Espace','démarrer ou pause'],['← →','phase'],['R','recommencer la phase'],['+ −','une minute'],['F','plein écran'],['M','son'],['Échap','retour']]},
  en:{site:'Website',org:'Organisers',rights:'All rights reserved.',legal:'Legal notice',rules:'Game rules',kick:'season 1 · Ndop Night',title:'Timers for the night',lead:'One timer per game, built for the projector. Each game runs through its phases on its own, warns at 5 minutes and 1 minute, and rings at the end.',start:'Start',pause:'Pause',resume:'Resume',prev:'Phase',next:'Phase',reset:'Restart',auto:'Run phases back to back',then:'Next',endGame:'Game ends in',last:'Last phase',game:'Game',final:'Final',brk:'Break',over:'Time’s up!',again:'Play again',home:'All timers',left:'Only',min:'minutes left',one:'Last minute',phases:'phases',of:'of',done:'is over',keys:[['1 – 8','open a game'],['Space','start or pause'],['← →','phase'],['R','restart phase'],['+ −','one minute'],['F','fullscreen'],['M','sound'],['Esc','back']]}};
+/* typographie française : espace insécable avant : ; ! ? », après « (même règle que data.js sur le site) */
+const nb=s=>s.replace(/« /g,'«\u00a0').replace(/ ([»:;!?])/g,'\u00a0$1');
+const typo=o=>{if(typeof o==='string')return nb(o);if(o&&typeof o==='object')for(const k in o)o[k]=typo(o[k]);return o};
+typo(T);typo(I18N);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const L=()=>I18N[lang],tx=o=>o?o[lang]||o.fr:'';
+const time=t=>lang==='fr'?t:(()=>{const [h,m]=t.split('h').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')})();
 const fmt=sec=>{sec=Math.max(0,Math.ceil(sec));const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0')};
 const flat=g=>{const out=[];for(const p of g.phases){if(p.loop){for(let r=1;r<=p.loop;r++)for(const st of p.steps){if(st.skipLast&&r===p.loop)continue;out.push({...st,round:r,of:p.loop,unit:p.unit})}}else out.push({...p})}return out};
 const total=g=>flat(g).reduce((a,b)=>a+b.s,0);
@@ -311,7 +321,7 @@ let game=null,steps=[],idx=0,rem=0,endAt=0,running=false,lastSec=-1,loop=0,wake=
 const grid=$('#grid');
 function renderHome(){
  grid.innerHTML=ORDER.map(id=>{const g=T.find(x=>x.id===id),n=rounds(g),lbl=g.brk?L().brk:g.fin?L().final:L().game+' '+g.num;
-  return `<li><button class="tile${g.brk?' brk':''}${g.fin?' fin':''}" type="button" data-id="${g.id}"><span class="t">${g.at}</span><img src="assets/em-${g.img}.jpg" alt=""><span><small>${g.brk?lbl:lbl+' · '+tx(g.tag)}</small><b>${tx(g.name)}</b><span>${Math.round(total(g)/60)} min${n?' · '+n:''}</span></span></button></li>`}).join('');
+  return `<li><button class="tile${g.brk?' brk':''}${g.fin?' fin':''}" type="button" data-id="${g.id}"><span class="t">${time(g.at)}</span><img src="assets/em-${g.img}.jpg" alt=""><span><small>${g.brk?lbl+' · '+tx(g.phases[0]):lbl+' · '+tx(g.tag)}</small><b>${tx(g.name)}</b></span><span class="m"><i>${Math.round(total(g)/60)}\u00a0min</i>${n?`<span>${n}</span>`:''}</span></button></li>`}).join('');
  $('#keys').innerHTML=L().keys.map(k=>`<span><kbd>${k[0]}</kbd>${k[1]}</span>`).join('');
  document.querySelectorAll('[data-i]').forEach(e=>{const v=L()[e.dataset.i];if(typeof v==='string')e.textContent=v});
  document.documentElement.lang=lang;
@@ -362,7 +372,7 @@ function paint(full){
  $('#dg').innerHTML=fmt(r/1000).split('').map(c=>c===':'?'<i class="c">:</i>':`<i>${c}</i>`).join('');
  let after=0;for(let i=idx+1;i<steps.length;i++)after+=steps[i].s;
  const nx=steps[idx+1];
- $('#next').innerHTML=(nx?`<span>${L().then} : <b>${esc(tx(nx))}</b> · ${fmt(nx.s)}</span>`:`<span><b>${L().last}</b></span>`)+`<span>${L().endGame} <b>${fmt(after+r/1000)}</b></span>`;
+ $('#next').innerHTML=(nx?`<span>${L().then}${lang==='fr'?'\u00a0':''}: <b>${esc(tx(nx))}</b> · ${fmt(nx.s)}</span>`:`<span><b>${L().last}</b></span>`)+`<span>${L().endGame} <b>${fmt(after+r/1000)}</b></span>`;
  const on=frac*N;dms.forEach((d,i)=>{const k=N-1-i;d.classList.toggle('off',k>=Math.ceil(on));d.style.opacity=k===Math.floor(on)&&on%1?(.13+.87*(on%1)).toFixed(2):''});
  const f=document.querySelector('.seg.cur .f');if(f)f.style.width=((1-frac)*100).toFixed(1)+'%';
  const B=document.body.classList,crit=sec<=10&&r>0&&st.s>20,warn=!crit&&sec<=60&&st.s>=180&&r>0;
@@ -431,6 +441,7 @@ document.addEventListener('keydown',e=>{
 const route=()=>{const h=location.hash.slice(1);if(h&&T.some(g=>g.id===h)){if(!game||game.id!==h){stop();open(h)}}else if(game)close();else renderHome()};
 window.addEventListener('hashchange',route);
 renderHome();route();
+document.querySelectorAll('.yr').forEach(e=>e.textContent=Math.max(2026,new Date().getFullYear()));
 }
 </script>
 </body>
