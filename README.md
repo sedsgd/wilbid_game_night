@@ -92,6 +92,10 @@ Pour `pdf.js`, installer une fois Playwright : `npm install playwright` puis `np
 
 Les lettres PDF sortent sans destinataire et datées du jour. Pour une lettre adressée, ouvrir `documents/lettre-sponsoring/`, remplir l'adresse, puis imprimer en PDF depuis le navigateur.
 
+### Les copies sur claude.ai
+
+Sept pages du projet existent aussi comme artefacts sur claude.ai : le site, les minuteurs, les deux identités, le dossier du maître du jeu, le dossier de partenariat et la lettre. Une page publiée là-bas ne charge que ses propres fichiers. `python3 documents/sources/claude-pages.py <dossier>` prépare donc une copie de chacune avec ses images : les polices passent par Google Fonts, le client Supabase est retiré (les pages s'affichent sans les données en direct) et la page d'entrée reçoit sa description pour la recherche. Ces copies se régénèrent après chaque modification du dépôt et ne se corrigent jamais à la main.
+
 ## Mentions légales
 
 Remplir `WB_LEGAL` dans `data.js` (nom, adresse, e-mail de la personne responsable). Tant qu'un champ est vide, `legal.html` affiche « à compléter ».
