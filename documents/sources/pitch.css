@@ -6,7 +6,6 @@ html{background:#cfd2e0}
 body{margin:0;font:12pt/1.45 var(--f-text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .slide{width:338.67mm;height:190.5mm;position:relative;overflow:hidden;padding:16mm 20mm 18mm;margin:0 auto 8mm;break-after:page;page-break-after:always}
 @media print{html{background:none}.slide{margin:0}}
-@media screen and (max-width:900px){.slide{width:100%;height:auto;padding:24px 20px 56px}.split{grid-template-columns:1fr!important}.side{display:none}.grid,.flow,.big,.asks,.pillars{grid-template-columns:1fr 1fr!important}.flow .ar{display:none}.cover{min-height:640px}.cv{width:100%!important;opacity:.35}}
 @media screen and (min-width:901px) and (max-width:1340px){.slide{zoom:.76}}
 @media screen and (min-width:901px) and (max-width:1060px){.slide{zoom:.68}}
 .light{background:var(--paper);color:var(--indigo)}
@@ -34,8 +33,9 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .cover p{font-size:13pt;color:var(--soft);margin:0;max-width:120mm}
 
 /* pillars */
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
-.pillars div{border-top:2mm solid var(--indigo);padding-top:4mm}
+/* titre et texte de chaque colonne partagent les rangées de la grille : les textes restent alignés même si un titre passe sur deux lignes */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:0 6mm}
+.pillars div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;border-top:2mm solid var(--indigo);padding-top:4mm}
 .pillars div:nth-child(2){border-color:var(--kola)}.pillars div:nth-child(3){border-color:var(--palm)}
 .pillars b,.words b{display:block;font:800 15pt var(--f-display);letter-spacing:-.02em;margin-bottom:2mm}
 .pillars span{font-size:11pt;color:var(--mute)}
@@ -56,8 +56,10 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .kolarow p{margin:0;font-size:12pt;color:var(--mute)}
 
 /* games grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12mm 8mm;margin-top:4mm}
-.g{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;column-gap:3.5mm;align-items:start}
+/* même principe pour les 8 jeux : emblème, titre et texte sur des rangées partagées, 12 mm entre les deux lignes de jeux */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 8mm;margin-top:4mm}
+.g{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}
+.g:nth-child(n+5){margin-top:12mm}
 .g img{width:26mm;height:26mm;border-radius:50%;margin-bottom:3mm}
 .g b{font:800 14pt/1.1 var(--f-display);letter-spacing:-.02em;margin:1mm 0 1.5mm}
 .g span{font-size:10.5pt;color:var(--soft);line-height:1.35}
@@ -88,14 +90,18 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .asks span{font-size:10.5pt;color:var(--mute)}
 .ready{display:flex;gap:5mm;align-items:baseline;background:var(--indigo);color:var(--chalk);border-radius:3mm;padding:5mm 6mm}
 .ready b{font:800 13pt var(--f-display);color:var(--palm);white-space:nowrap}
+.ready>b{flex:none}
 .ready span{font-size:11pt}
 
 .band{position:absolute;left:0;right:0;bottom:0;height:62mm;width:100%;object-fit:cover;object-position:center 45%}
 .band-fade{position:absolute;left:0;right:0;bottom:44mm;height:20mm;background:linear-gradient(180deg,#fff,rgba(255,255,255,0))}
+/* pied de page posé sur une image : un voile sombre en bas le garde lisible */
+.band-shade{position:absolute;left:0;right:0;bottom:0;height:22mm;background:linear-gradient(0deg,rgba(13,21,56,.82),rgba(13,21,56,0));z-index:2}
 .over .sfoot{color:#fff;opacity:.9;z-index:3}
 .kolarow{margin-top:4mm}
 
-.pat{position:absolute;left:0;right:0;bottom:0;height:34mm;background:url(assets/pattern.jpg) center 30%/70mm auto repeat-x}
+/* bande ndop de la dernière diapositive, sur un socle indigo plein qui porte le pied de page */
+.pat{position:absolute;left:0;right:0;bottom:0;height:38mm;background:linear-gradient(var(--indigo),var(--indigo)) bottom/100% 15mm no-repeat,url(assets/pattern.jpg) center 30%/70mm auto repeat-x}
 
 .pub{grid-template-columns:repeat(4,1fr);margin:4mm 0 8mm}.light .big b{color:var(--kola)}.light .big span{color:var(--mute);font-size:11.5pt}
 .give{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-bottom:6mm}
@@ -111,3 +117,28 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .pub b{white-space:nowrap;font-size:34pt}
 .pub{grid-template-columns:.8fr 1.4fr .9fr 1fr}
 .acc::first-letter,.kick::first-letter,.kicker::first-letter{text-transform:uppercase}
+
+/* Téléphone : chaque diapositive devient une section à la hauteur de son contenu, sur une ou deux colonnes.
+   Ce bloc reste en fin de fichier pour passer après les règles des diapositives. */
+@media screen and (max-width:900px){
+ .slide{width:100%;height:auto;padding:32px 20px 60px;margin:0 0 8px}
+ h2{font-size:clamp(22px,6.4vw,34px);max-width:none;overflow-wrap:break-word}
+ .lead{font-size:16px}
+ .split{display:block;padding-right:20px}.side{display:none}
+ .sfoot,.split .sfoot{left:20px;right:20px;bottom:18px}
+ .cover{min-height:600px}.cv{width:100%;opacity:.22}.cover::after{display:none}
+ .cvl{left:20px;right:20px;top:20px;bottom:28px;width:auto}.cover h1{font-size:clamp(34px,11vw,58px)}.cover p{max-width:none}
+ .cover .pill{left:auto;right:0;top:4px}
+ .pillars,.words,.give,.tiers,.asks{grid-template-columns:1fr;gap:18px}
+ .pillars div{display:block}
+ .big,.pub{grid-template-columns:1fr 1fr;gap:18px 14px}.pub b{font-size:22pt}
+ .grid{grid-template-columns:1fr 1fr}
+ .g:nth-child(n+3){margin-top:26px}
+ .flow{grid-template-columns:1fr;gap:8px}.flow .ar{display:none}.st{min-height:0;padding:16px}
+ .kolarow{align-items:flex-start}
+ .tl{grid-template-columns:1fr 1fr;gap:16px 14px}.tl .bar{margin-bottom:4px}
+ .ready{flex-direction:column;gap:6px}.ready span{overflow-wrap:anywhere}
+ .band{position:static;display:block;width:calc(100% + 40px);max-width:none;height:170px;margin:8px -20px -60px}
+ .band-fade{display:none}
+ .pat{position:static;height:124px;margin:28px -20px -60px;background:linear-gradient(var(--indigo),var(--indigo)) bottom/100% 52px no-repeat,url(assets/pattern.jpg) center 30%/250px auto repeat-x}
+}

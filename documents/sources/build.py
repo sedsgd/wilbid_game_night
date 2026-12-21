@@ -1,6 +1,12 @@
-import html, os
+"""Dossier du maître du jeu : écrit documents/dossier-mj/index.html.
+
+    python3 documents/sources/build.py
+    node documents/sources/pdf.js mj      # le PDF, 13 pages A4
+"""
+import html, os, re
 E = html.escape
-OUT = "/tmp/mj/index.html"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "dossier-mj", "index.html")
 
 KOLA = lambda fill, hole, size: f'<svg width="{size}" height="{size}" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="{fill}"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="{hole}"/></svg>'
 
@@ -17,14 +23,14 @@ GAMES = [
   mj="Vérifie avant la soirée que chaque objectif reste atteignable : pas plus de 3 objectifs « 4 identiques » sur le même produit. Annonce à voix haute quand il reste 5 minutes, puis 1 minute."),
  dict(n="2", slug="quiestqui", title="Qui est qui ?", kind="déduction sociale", dur="40 min", fmt="individuel", max="15",
   pitch="Retrouver à qui appartient chaque anecdote, en posant des questions malignes.",
-  rules=["Une semaine avant, chaque inscrit remplit un formulaire anonyme (Google Forms) avec 3 anecdotes vraies sur lui. Le MJ en garde une par personne et les numérote.",
+  rules=["À l'inscription sur le site, chaque joueur donne jusqu'à 3 anecdotes vraies sur lui. Le MJ en garde une par personne et les numérote.",
          "Le jour J, les anecdotes sont affichées au mur. Chaque joueur reçoit une grille vierge.",
          "Pendant 25 minutes, on circule et on pose des questions. Interdit de demander « c'est toi, l'anecdote 7 ? ». Interdit de mentir. On peut refuser de répondre 2 fois.",
          "Au bout du temps, chacun rend sa grille avec un nom pour chaque anecdote.",
          "Le MJ révèle les réponses une par une, et chaque propriétaire raconte son histoire en 30 secondes."],
   score=[("Par bonne réponse (max 12)", "1 PW"), ("Bonus mystère : moins d'un tiers a trouvé ton anecdote", "+3 PW")],
-  mat="Grilles et anecdotes imprimées, stylos.",
-  mj="Choisis des anecdotes ni trop évidentes ni gênantes, et écarte celles déjà racontées dans le groupe WhatsApp. Pendant la révélation, tiens les 30 secondes par personne, sinon le jeu déborde de 20 minutes."),
+  mat="Grilles et anecdotes imprimées depuis l'onglet Inscrits de l'appli, stylos.",
+  mj="Choisis des anecdotes ni trop évidentes ni gênantes, et écarte celles déjà racontées dans le groupe WhatsApp. L'appli les mélange à l'impression et ajoute ta page de réponses. Pendant la révélation, tiens les 30 secondes par personne, sinon le jeu déborde de 20 minutes."),
  dict(n="3", slug="njangi", title="Le Njangi", kind="enchères et psychologie", dur="30 min", fmt="individuel", max="15",
   pitch="Une tontine où seule la mise la plus haute et unique empoche la bouffe.",
   rules=["On joue 8 tours.",
@@ -159,6 +165,7 @@ pages.append(f'''<section class="page">
 <ol class="num">
 <li>Après chaque jeu, le comptable note les PW de chaque joueur sur le tableau des scores.</li>
 <li>Dans les jeux d'équipe, chaque membre reçoit les PW de l'équipe.</li>
+<li>Le fil rouge, Opération Kongossa, court toute la nuit et vaut lui aussi jusqu'à 15 PW.</li>
 <li>Avant la finale, les Kola sont converties : 1 Kola = 1 PW.</li>
 <li>Les 4 premiers jouent la finale. Égalité pour la 4e place : le plus de Kola passe.</li>
 <li>Classement final = PW cumulés + PW de la finale.</li></ol>
@@ -168,7 +175,7 @@ pages.append(f'''<section class="page">
 <table class="tbl"><thead><tr><th>Poste</th><th>Par pers.</th><th>18 joueurs</th></tr></thead>
 <tbody><tr><td>Cagnotte des gagnants</td><td>5 €</td><td>90 €</td></tr><tr><td>Matériel (1re édition)</td><td>3 €</td><td>54 €</td></tr><tr class="tot"><td>Total</td><td>8 €</td><td>144 €</td></tr></tbody></table>
 <div class="podium"><div class="p2"><b>2e</b><span>30 %</span><i>27 €</i></div><div class="p1"><b>1er</b><span>50 %</span><i>45 €</i></div><div class="p3"><b>3e</b><span>20 %</span><i>18 €</i></div></div>
-<p class="small">Dès la 2e édition, les 3 € de matériel peuvent aller à la cagnotte ou aux boissons. Pour le repas, chacun apporte un plat ou une boisson.</p>
+<p class="small">La part matériel couvre les 60 € de la page 13 à partir de 20 joueurs ; à 18, il manque 6 €. Dès la 2e édition, ces 3 € peuvent aller à la cagnotte ou aux boissons. Pour le repas, chacun apporte un plat ou une boisson.</p>
 </div></div>
 <h3 class="mt">Qui fait quoi</h3>
 <div class="roles">
@@ -207,9 +214,9 @@ mat = [("Jetons de poker (les Kola)","300","10 €"),("Impression des cartes, pa
  ("Porte-badges, cordon blanc (joueurs)","30","6 €"),("Porte-badges, cordon rouge et jaune (MJ, orga)","6","3 €"),("Petites enveloppes kraft","100","5 €"),
  ("Bâtonnets en bois","100","3 €"),("Stylos","20","3 €"),("Sablier ou minuteur","2","3 €"),("Cartes Kongossa (papier cartonné) et enveloppes","~6 pages","3 €")]
 mrows = "".join(f"<tr><td>{E(a)}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in mat)
-prep = [("J-21","Sondage WhatsApp : date et inscriptions, annonce de la cotisation"),("J-20","Commande Temu (livraison 1 à 2 semaines)"),
- ("J-10","Formulaire d'anecdotes pour Qui est qui ?"),("J-7","Choix du MJ et du comptable, rédaction des 9 énigmes"),
- ("J-5","Impression et découpe des cartes et badges"),("J-3","Répétition des Feymen et de la finale à 4 ou 5"),
+prep = [("J-21","Annonce WhatsApp : date, lieu, cotisation et lien d'inscription du site"),("J-20","Commande Temu (livraison 1 à 2 semaines)"),
+ ("J-10","Relance des inscrits sans anecdote pour Qui est qui ?"),("J-7","Choix du MJ et du comptable, rédaction des 9 énigmes"),
+ ("J-5","Impression et découpe des cartes, badges et anecdotes"),("J-3","Répétition des Feymen et de la finale à 4\u00a0ou\u00a05"),
  ("J-1","Enveloppes, feuille de scores, équipes tirées au sort, missions Kongossa tirées et imprimées")]
 prows = "".join(f'<li><b>{a}</b><span>{E(b)}</span></li>' for a,b in prep)
 night = ["Les enveloppes Kongossa et la boîte Kongossa","Tableau des scores affiché et feutres","Les 3 codes du Code du Chef, pliés","Les rôles des Feymen tirés","Les 9 énigmes et leurs réponses","Les anecdotes numérotées, prêtes à afficher","Minuteur chargé"]
@@ -219,20 +226,38 @@ pages.append(f'''<section class="page">
 <h2>60 € de matériel, réutilisé à chaque édition</h2>
 <p class="lead">Prix estimés sur Temu, à vérifier au moment de commander. Pour économiser : imprimer à la fac, et remplacer les jetons par des capsules ou des haricots secs.</p>
 <table class="tbl wide"><thead><tr><th>Article</th><th>Quantité</th><th>Coût estimé</th></tr></thead><tbody>{mrows}<tr class="tot"><td>Total</td><td></td><td>60 €</td></tr></tbody></table>
-<div class="two eq mt">
+<div class="two prepcols mt">
 <div><h3>Le compte à rebours</h3><ul class="prep">{prows}</ul></div>
 <div class="card indigo"><h3>Dans le sac du MJ le soir même</h3><ul class="check">{nrows}</ul></div>
 </div>
 {foot(4+len(GAMES))}</section>''')
 
-css = open("/tmp/mjbuild/style.css").read()
-doc = f'''<!DOCTYPE html>
+# Typographie française, comme sur le site : espace insécable dans « », avant : ; ! ? et entre un nombre et son unité.
+# Appliquée au contenu des pages seulement, jamais à la feuille de style.
+def nb(t):
+    t = t.replace('« ', '«\u00a0').replace(' »', '\u00a0»')
+    t = re.sub(r' ([:;!?])', '\u00a0\\1', t)
+    return re.sub(r'(\d) (PW|Kola|€|min|h|%)(?![\wà-ÿ])', '\\1\u00a0\\2', t)
+
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E"
+# Lien de retour vers le site : relatif sur GitHub Pages et en local, vers la page publiée sinon. Masqué à l'impression.
+BACK_CSS = """
+.wb-back{position:fixed;top:12px;left:12px;z-index:9;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#141E4A;color:#F4F3EF;font:800 14px Manrope,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.wb-back:hover{background:#2B3F9E}
+@media print{.wb-back{display:none}}
+"""
+BACK = """<a class="wb-back" id="wbBack" href="../../index.html">← Wilbid</a>
+<script>{const l=location.protocol==='file:'||location.hostname.endsWith('github.io');if(!l){const a=document.getElementById('wbBack');a.href='https://claude.ai/artifact/2QtXWpNXxMSQ8yavfC1Kc6';a.target='_blank';a.rel='noopener'}}</script>"""
+
+css = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
+doc = f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilbid Game Night, dossier du maître du jeu</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>{css}</style></head><body>
-{"".join(pages)}
-</body></html>'''
-doc=doc.replace('« ','«\u00a0').replace(' »','\u00a0»')
-open(OUT,"w").write(doc)
-print("pages", len(pages))
+<link rel="icon" href="{FAVICON}">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>{css}{BACK_CSS}</style></head><body>
+{nb("".join(pages))}
+{BACK}
+</body></html>"""
+open(OUT, "w", encoding="utf-8").write(doc)
+print("pages", len(pages), "->", os.path.normpath(OUT))

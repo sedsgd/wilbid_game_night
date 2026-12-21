@@ -58,7 +58,12 @@ async function prepImages() {
     .composite([{ input: tile, tile: true, top: 0, left: 0 },
                 { input: { create: { width: 1920, height: 1080, channels: 4, background: { r: 13, g: 21, b: 56, alpha: 0.86 } } } }])
     .jpeg({ quality: 86 }).toFile(out.pattern);
-  out.hero = A('hero.jpg'); out.s2hero = path.join(__dirname, 'images/s2-hero.jpg'); out.s2logo = path.join(__dirname, 'images/s2-logo.png'); out.mokolo = A('mokolo.jpg');
+  out.hero = A('hero.jpg'); out.s2hero = path.join(__dirname, 'images/s2-hero.jpg'); out.s2logo = path.join(__dirname, 'images/s2-logo.png');
+  // photo du matériel (fichier Figma de la saison), recadrée en hauteur sur les badges et les enveloppes pour le panneau de la slide Bienvenue
+  out.kit = path.join(TMP, 'kit.jpg');
+  await sharp(path.join(__dirname, 'images/flatlay.jpg')).extract({ left: 20, top: 0, width: 646, height: 1024 }).jpeg({ quality: 86 }).toFile(out.kit);
+  // affiches des jeux qui en ont une (champ art de data.js) : assets/art-<id>.jpg, au format 2:3
+  out.art = id => { const f = A(`art-${id}.jpg`); return fs.existsSync(f) ? f : null; };
   // QR codes
   const qr = async (url, name) => { const f = path.join(TMP, name); await QR.toFile(f, url, { width: 600, margin: 2, color: { dark: '#' + HEX.deep, light: '#' + HEX.ink } }); return f; };
   out.qrAvis = await qr(SITE + 'avis.html', 'qr-avis.png');
@@ -136,10 +141,16 @@ async function build() {
        { x: cx + 0.3, y: cy + ch - tipH - 0.2, w: cw - 0.6, h: tipH, fontSize: tpt, italic: true, fontFace: SERIF, color: MUTE, valign: 'bottom' });
   }
 
-  /* « interlude » : emblème à gauche, texte à droite, sur le motif ndop */
+  /* « interlude » : emblème à gauche, texte à droite, sur le motif ndop.
+     Quand le jeu a une affiche (o.art), elle prend la place du grand emblème, qui devient un sceau posé sur son coin. */
   function interlude(sec, o) {
     const s = pres.addSlide({ masterName: 'WB_MOTIF', sectionTitle: sec });
-    emblem(s, o.em, 0.85, 1.15, 5.2);
+    if (o.art) {
+      const px = 1.15, py = 0.72, pw = 4.04, ph = 6.06, b = 0.07;
+      s.addShape(pres.shapes.RECTANGLE, { x: px - b, y: py - b, w: pw + 2 * b, h: ph + 2 * b, fill: { color: INK }, line: { color: INK, width: 0 }, shadow: shadow(), objectName: 'cadre-affiche' });
+      s.addImage({ path: o.art, x: px, y: py, w: pw, h: ph, altText: 'Affiche du jeu ' + o.title, objectName: 'affiche' });
+      emblem(s, o.em, px + pw - 0.8, py + ph - 1.2, 1.5);
+    } else emblem(s, o.em, 0.85, 1.15, 5.2);
     // bloc de texte centré verticalement sur l'emblème
     const tH = (o.titleLines || lines(o.title, 46, 6.4, 0.55)) * 0.72, aH = o.accent ? 0.75 : 0, bH = o.body ? lines(o.body, 20, 6.2) * 0.36 + 0.1 : 0, nH = o.next ? 0.75 : 0;
     let y = 3.75 - (0.5 + tH + 0.15 + aH + bH + nH) / 2;
@@ -174,7 +185,7 @@ async function build() {
   {
     const s = pres.addSlide({ masterName: 'WB_IMAGE', sectionTitle: sec });
     s.background = { path: IMG.pattern };
-    s.addImage({ path: IMG.mokolo, x: 8.6, y: 0, w: W - 8.6, h: H, sizing: { type: 'cover', w: W - 8.6, h: H }, altText: 'Scène de marché camerounais', objectName: 'illustration' });
+    s.addImage({ path: IMG.kit, x: 8.6, y: 0, w: W - 8.6, h: H, sizing: { type: 'cover', w: W - 8.6, h: H }, altText: 'Badges, enveloppes et livrets de la soirée posés sur un tissu ndop', objectName: 'photo-materiel' });
     kicker(s, 'Bienvenue à toutes et à tous', M + 0.1, 1.3, 7.5);
     tb(s, 'Bienvenue !', { x: M + 0.1, y: 1.8, w: 7.6, h: 1.4, fontSize: 72, bold: true });
     tb(s, 'Welcome · Mbolo · On dit quoi ?', { x: M + 0.1, y: 3.25, w: 7.6, h: 0.6, fontSize: 28, italic: true, fontFace: SERIF, color: PALM });
@@ -314,7 +325,7 @@ async function build() {
       const it = at(g.id);
       interlude(secTitle, {
         em: g.id, kicker: (fin ? 'La finale' : 'Jeu ' + g.num) + ' · ' + g.dur + ' min', kColor: fin ? PALM : KOLA,
-        title: g.name.fr, accent: g.kind.fr.charAt(0).toUpperCase() + g.kind.fr.slice(1), body: g.pitch.fr,
+        title: g.name.fr, accent: g.kind.fr.charAt(0).toUpperCase() + g.kind.fr.slice(1), body: g.pitch.fr, art: g.art ? IMG.art(g.id) : null,
         notes: `${it ? it.at + ' · ' : ''}${g.name.fr} (${g.dur} min, ${g.fmt.fr}). Lire l’accroche à voix haute, puis passer aux règles. Le bouton Minuteur est sur la slide des règles.${g.id === 'feymen' ? ' Annoncer que les missions Kongossa se ferment à la fin de ce jeu : dernières cartes dans la boîte Kongossa avant 02h40.' : ''}`,
       });
     }
