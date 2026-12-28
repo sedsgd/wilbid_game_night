@@ -45,7 +45,7 @@ window.WB_SCHEDULE = [
 ];
 
 /* Le jeu fil rouge : il dure toute la soirée, en parallèle des autres jeux. Même forme qu'un jeu, plus les 3 banques de missions. */
-window.WB_FIL = {id:'kongossa', num:'∞', fil:true, dur:{fr:'20h00 → 02h40', en:'8 pm → 2:40 am'}, max:15,
+window.WB_FIL = {id:'kongossa', art:'50% 44%', num:'∞', fil:true, dur:{fr:'20h00 → 02h40', en:'8 pm → 2:40 am'}, max:15,
  name:{fr:'Opération Kongossa', en:'Operation Kongossa'},
  kind:{fr:'le fil rouge : missions secrètes toute la nuit', en:'the all-night thread: secret missions'},
  fmt:{fr:'individuel', en:'solo'},
@@ -121,7 +121,7 @@ window.WB_GAMES = [
         en:[['Goal completed','8 PW'],['1st, 2nd, 3rd to finish','+3, +2, +1 PW'],['Per different trading partner (max 4)','+1 PW']]},
  tip:{fr:'Un objectif « 4 identiques » est plus dur, mais tout le monde ne le sait pas : bluffez.', en:'A “4 of a kind” goal is harder, but nobody else knows yours: bluff.'}},
 
-{id:'quiestqui', num:'2', dur:'40', max:15,
+{id:'quiestqui', art:'50% 30%', num:'2', dur:'40', max:15,
  name:{fr:'Qui est qui ?', en:'Who is who?'},
  kind:{fr:'déduction sociale', en:'social deduction'},
  fmt:{fr:'individuel', en:'solo'},
@@ -143,7 +143,7 @@ window.WB_GAMES = [
         en:[['Per correct answer (max 12)','1 PW'],['Mystery bonus: less than a third guessed your story','+3 PW']]},
  tip:{fr:'Posez des questions de côté : « tu as déjà vécu à Douala ? » en dit plus qu’on ne croit.', en:'Ask sideways questions: “have you ever lived in Douala?” tells you more than you think.'}},
 
-{id:'njangi', num:'3', dur:'30', max:15,
+{id:'njangi', art:'50% 38%', num:'3', dur:'30', max:15,
  name:{fr:'Le Njangi', en:'The Njangi'},
  kind:{fr:'enchères et psychologie', en:'bidding and mind games'},
  fmt:{fr:'individuel', en:'solo'},
@@ -166,7 +166,7 @@ window.WB_GAMES = [
         en:[['Kola won','1 Kola = 1 PW at the end'],['Per round won (max 15)','+2 PW']]},
  tip:{fr:'Tout le monde pense à miser 4. Le 3 gagne plus souvent qu’on ne l’imagine.', en:'Everyone thinks of bidding 4. A 3 wins more often than you would expect.'}},
 
-{id:'duos', num:'4', dur:'45', max:12,
+{id:'duos', art:'50% 46%', num:'4', dur:'45', max:12,
  name:{fr:'Le Carrefour des Duos', en:'Duos Crossroads'},
  kind:{fr:'énigmes à deux, rencontres', en:'puzzles in pairs, meeting people'},
  fmt:{fr:'duos tournants', en:'rotating pairs'},
@@ -188,7 +188,7 @@ window.WB_GAMES = [
         en:[['Per puzzle solved, for each partner (max 9)','1 PW'],['Mutual choice of best partner','+3 PW each']]},
  tip:{fr:'Les choix réciproques restent discrets : seuls les deux intéressés sont prévenus.', en:'Mutual choices stay private: only the two people concerned are told.'}},
 
-{id:'wouri', num:'5', dur:'45', max:15,
+{id:'wouri', art:'50% 36%', num:'5', dur:'45', max:15,
  name:{fr:'Le Pont du Wouri', en:'Wouri Bridge'},
  kind:{fr:'négociation, alliances et trahison', en:'negotiation, alliances and betrayal'},
  fmt:{fr:'équipes de 3', en:'teams of 3'},
@@ -210,7 +210,7 @@ window.WB_GAMES = [
         en:[['Planks left ÷ 2, rounded up','PW for each member'],['Cap','15 PW']]},
  tip:{fr:'Une réputation se construit en 2 tours et se perd en 1.', en:'A reputation takes 2 rounds to build and 1 to lose.'}},
 
-{id:'code', num:'6', dur:'50', max:15,
+{id:'code', art:'50% 34%', num:'6', dur:'50', max:15,
  name:{fr:'Le Code du Chef', en:'The Chief’s Code'},
  kind:{fr:'déduction, échange d’informations, bluff', en:'deduction, information trading, bluff'},
  fmt:{fr:'équipes de 3', en:'teams of 3'},

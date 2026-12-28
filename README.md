@@ -77,6 +77,8 @@ Un jeu qui a son affiche dans `assets/art-<id>.jpg` la montre en haut de sa page
 
 La présentation du jour J reprend l'affiche sur la couverture du jeu à la prochaine génération.
 
+Les huit jeux et le fil rouge (Opération Kongossa, dans `WB_FIL`) ont chacun leur affiche.
+
 ## Régénérer les documents
 
 Les pages et fichiers de `documents/` sont produits par des scripts. On modifie le script ou sa feuille de style, jamais le résultat.
@@ -105,7 +107,7 @@ Remplir `WB_LEGAL` dans `data.js` (nom, adresse, e-mail de la personne responsab
 Palette : indigo nuit `#141E4A`, indigo ndop `#2B3F9E`, craie `#F4F3EF`, rouge kola `#E0452F`, jaune palmiste `#F2B705`, safou `#7A4FA3` (finale uniquement).
 Polices : Syne (titres et scores), Manrope (texte), Instrument Serif italique (accents), sous licence libre OFL et hébergées dans `fonts/`, sans appel à Google.
 
-Les planches de `identite/canvas/` viennent de Claude Design et chargent leurs images depuis cet outil : elles servent de référence et ne s'affichent pas entièrement hors de Claude. Les illustrations sources (visuel clé, motif, emblèmes, affiches du Marché de Mokolo, des Feymen et du Trône de Kola, photo du matériel) sont dans le fichier Figma de la saison.
+Les planches de `identite/canvas/` viennent de Claude Design et chargent leurs images depuis cet outil : elles servent de référence et ne s'affichent pas entièrement hors de Claude. Les illustrations sources (visuel clé, motif, emblèmes, affiches des huit jeux et du fil rouge, photo du matériel) sont dans le fichier Figma de la saison.
 
 ### Saison 2, Toghu
 
