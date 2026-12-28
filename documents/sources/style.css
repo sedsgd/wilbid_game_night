@@ -22,6 +22,8 @@ p{margin:0 0 2mm}
 .mt{margin-top:6mm}
 .two{display:grid;grid-template-columns:1.05fr 1fr;gap:7mm}
 .two.eq{grid-template-columns:1fr 1fr}
+.two.prepcols{grid-template-columns:1.3fr 1fr}
+p,li,.prep span{text-wrap:pretty}
 .card{border:1.2px solid var(--line);border-radius:3mm;padding:4mm 4.5mm;background:var(--paper)}
 .card p{font-size:9.8pt}
 .card.indigo{background:var(--indigo);color:var(--chalk);border-color:var(--indigo)}

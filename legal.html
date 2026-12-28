@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentions légales et confidentialité · Wilbid Game Night</title>
+<meta name="description" content="Mentions légales et protection des données de la Wilbid Game Night.">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#141E4A;--deep:#0D1538;--card:#1C2860;--ink:#F4F3EF;--mute:#B9C0E6;--line:rgba(244,243,239,.14);--kola:#E0452F;--palm:#F2B705;
- --fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
+ --fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ft);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -150,6 +153,9 @@ footer{border-top:1px solid var(--line)}
 const UI={fr:{back:'Retour au site',kick:'informations légales',h1:'Mentions légales et confidentialité',t1:'Mentions légales',t2:'Confidentialité',t3:'Droits d’auteur et crédits',rights:'Tous droits réservés.',langBtn:'EN',todo:'à compléter'},
  en:{back:'Back to the site',kick:'legal information',h1:'Legal notice and privacy',t1:'Legal notice',t2:'Privacy',t3:'Copyright and credits',rights:'All rights reserved.',langBtn:'FR',todo:'to be completed'}};
 const ANCH={fr:['#mentions','#confidentialite','#droits'],en:['#mentions-en','#privacy','#rights']};
+/* typographie française : espaces insécables dans le texte statique du bloc français */
+if(window.WB_NB){const w=document.createTreeWalker(document.querySelector('[data-l="fr"]'),NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)n.nodeValue=window.WB_NB(n.nodeValue)}
+if(window.WB_TYPO)window.WB_TYPO(UI);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 if(/^#(mentions-en|privacy|rights)$/.test(location.hash))lang='en';
 const K=window.WB_LINKS||{},site=K.site||'index.html',ext=/^https?:/.test(site);

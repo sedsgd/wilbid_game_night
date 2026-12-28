@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://sedsgd.github.io/wilbid_game_night/assets/hero.jpg">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="joueurs.css">
 </head>
@@ -19,14 +21,14 @@
  <nav class="nav" aria-label="Menu"><a class="pill js-home" href="index.html" data-h="#regles" data-i="nRules">Les règles</a><button class="pill" id="lang" type="button">EN</button></nav>
 </div></header>
 
-<section class="intro"><div class="wrap">
+<section class="intro" aria-labelledby="introT"><div class="wrap">
  <div>
   <span class="acc" data-i="kick">inscription</span>
-  <h1 data-i="h1">Réserve ta place pour la nuit.</h1>
+  <h1 id="introT" data-i="h1">Réserve ta place pour la nuit.</h1>
   <p data-i="lead">Deux minutes pour t’inscrire. Tes réponses aident le MJ à préparer les équipes, les badges et le jeu « Qui est qui ? ».</p>
   <div class="nightbox" id="nightbox" hidden><i></i><span id="nightTxt"></span></div>
  </div>
- <ul class="keys" id="keys"></ul>
+ <ul class="keys" id="keys"><li><b>19h30</b><span>accueil, jusqu’à 4h environ</span></li><li><b>8&nbsp;€</b><span>de cotisation, dont 5&nbsp;€ pour la cagnotte</span></li><li><b>1 plat</b><span>ou une boisson pour le repas partagé</span></li><li><b>8 jeux</b><span>dont une finale à 4, devant tout le monde</span></li></ul>
 </div></section>
 
 <main class="main"><div class="wrap"><div class="formwrap">
@@ -99,7 +101,7 @@ const $=s=>document.querySelector(s);
 const T={
 fr:{langBtn:'EN',nRules:'Les règles',kick:'inscription',h1:'Réserve ta place pour la nuit.',lead:'Deux minutes pour t’inscrire. Tes réponses aident le MJ à préparer les équipes, les badges et le jeu « Qui est qui ? ».',
  night:'Inscriptions ouvertes pour la prochaine soirée',
- keys:[['19h30','accueil, jusqu’à 4h environ'],['8 €','de cotisation, dont 5 € pour la cagnotte'],['1 plat','ou une boisson pour le repas partagé'],['8 jeux','et une finale à 4, devant tout le monde']],
+ keys:[['19h30','accueil, jusqu’à 4h environ'],['8 €','de cotisation, dont 5 € pour la cagnotte'],['1 plat','ou une boisson pour le repas partagé'],['8 jeux','dont une finale à 4, devant tout le monde']],
  s1:'Toi',s1L:'Le prénom sert pour ton badge et le classement de la soirée.',first:'Prénom',origin:'Ville d’origine',originPh:'Par ex. Bamenda, Douala, Dschang',opt:'(facultatif)',
  lives:'Tu habites à',livesO:[['Bamberg','Bamberg'],['Erlangen','Erlangen'],['Nürnberg','Nürnberg'],['Fürth','Fürth'],['autre','Ailleurs']],
  gender:'Genre',genderL:'(seulement pour équilibrer les équipes)',genderO:[['F','Femme'],['H','Homme'],['','Je préfère ne pas dire']],
@@ -120,7 +122,7 @@ fr:{langBtn:'EN',nRules:'Les règles',kick:'inscription',h1:'Réserve ta place p
  rights:'Tous droits réservés.',site:'Le site',fb:'Donner ton avis',priv:'Confidentialité'},
 en:{langBtn:'FR',nRules:'The rules',kick:'sign-up',h1:'Save your spot for the night.',lead:'Two minutes to sign up. Your answers help the game master prepare the teams, the badges and the “Who is who?” game.',
  night:'Sign-ups are open for the next night',
- keys:[['7:30 pm','welcome, until about 4 am'],['€8','fee, €5 of it goes to the prize pot'],['1 dish','or a drink for the shared dinner'],['8 games','and a final for 4, in front of everyone']],
+ keys:[['7:30 pm','welcome, until about 4 am'],['€8','fee, €5 of it goes to the prize pot'],['1 dish','or a drink for the shared dinner'],['8 games','including a final for 4, in front of everyone']],
  s1:'You',s1L:'Your first name goes on your badge and on the night’s leaderboard.',first:'First name',origin:'Home town',originPh:'E.g. Bamenda, Douala, Dschang',opt:'(optional)',
  lives:'You live in',livesO:[['Bamberg','Bamberg'],['Erlangen','Erlangen'],['Nürnberg','Nürnberg'],['Fürth','Fürth'],['autre','Somewhere else']],
  gender:'Gender',genderL:'(only to balance the teams)',genderO:[['F','Woman'],['H','Man'],['','Prefer not to say']],
@@ -139,6 +141,7 @@ en:{langBtn:'FR',nRules:'The rules',kick:'sign-up',h1:'Save your spot for the ni
  offline:'This copy of the site cannot send sign-ups. Sign up on the live website: ',
  doneT:n=>`You’re in, ${n}!`,doneL:'See you at 7:30 pm, with the €8 fee and your dish. The exact place and time are announced in the WhatsApp group.',doneRules:'Read the rules',again:'Sign up someone else',
  rights:'All rights reserved.',site:'Website',fb:'Give feedback',priv:'Privacy'}};
+if(window.WB_TYPO)window.WB_TYPO(T);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const K=window.WB_LINKS||{},SITE=K.site||'index.html',EXT=/^https?:/.test(SITE);
 const LIVE='https://sedsgd.github.io/wilbid_game_night/inscription.html';
@@ -152,7 +155,7 @@ function links(){document.querySelectorAll('.js-home').forEach(a=>{a.href=SITE+(
 function apply(){const u=T[lang];document.documentElement.lang=lang;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=u[e.dataset.i];if(typeof v!=='string')return;if('html' in e.dataset)e.innerHTML=v;else e.textContent=v});
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=u[e.dataset.ph]||'');
- $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',lang==='en'?'Français':'English');
+ $('#lang').textContent=u.langBtn;$('#lang').setAttribute('aria-label',u.langBtn+' · '+(lang==='en'?'Français':'English'));
  $('#keys').innerHTML='';u.keys.forEach(([b,s])=>{const li=document.createElement('li');const x=document.createElement('b');x.textContent=b;const y=document.createElement('span');y.textContent=s;li.append(x,y);$('#keys').append(li)});
  const lv=$('#lives').value;$('#lives').innerHTML='';u.livesO.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;$('#lives').append(o)});$('#lives').value=lv||'Erlangen';
  radios($('#gender'),'gender',u.genderO,val('gender')??'');radios($('#pub'),'pub',u.pubO,val('pub')||'name');

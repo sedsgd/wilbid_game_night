@@ -1,7 +1,7 @@
 /* Pages joueurs (inscription, avis) : même nuit ndop que le site, un formulaire clair et rapide à remplir au téléphone. */
 :root{--bg:#141E4A;--deep:#0D1538;--card:#1C2860;--indigo2:#2B3F9E;--ink:#F4F3EF;--mute:#B9C0E6;--line:rgba(244,243,239,.14);
  --kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--paper:#F4F3EF;--paper-ink:#141E4A;--paper-mute:#3A4270;--paper-line:#DAD8CF;
- --fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
+ --fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}

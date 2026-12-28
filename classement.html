@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#141E4A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(45 24 24)' fill='%23F2B705'%3E%3Ccircle cx='14' cy='14' r='9.2'/%3E%3Ccircle cx='34' cy='14' r='9.2'/%3E%3Ccircle cx='14' cy='34' r='9.2'/%3E%3Ccircle cx='34' cy='34' r='9.2'/%3E%3C/g%3E%3Cpath d='M24 19 29 24 24 29 19 24Z' fill='%23141E4A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Syne-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE  the scorekeeper's desk: fast to type into at 2 am, loud on the projector.
@@ -15,7 +17,7 @@
    COLOUR indigo night, chalk, palm for leader and actions, kola red for warnings, safou for the final.
    TYPE   Syne numbers and titles, Manrope for inputs. LAYOUT tabs on top; one task per tab; #ecran = projector. */
 :root{--bg:#141E4A;--deep:#0D1538;--card:#1C2860;--indigo2:#2B3F9E;--ink:#F4F3EF;--mute:#B9C0E6;--line:rgba(244,243,239,.14);
- --kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--fd:Syne,Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
+ --kola:#E0452F;--palm:#F2B705;--safou:#7A4FA3;--fd:Syne,'Syne Fallback',Manrope,sans-serif;--ft:Manrope,system-ui,sans-serif;--fa:'Instrument Serif',Georgia,serif;color-scheme:dark}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ft);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,7 +41,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(244,243,239,.45)}
 .btn.red{background:var(--kola);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-main{padding:32px 0 72px}
+main{padding:32px 0 72px;min-height:calc(100dvh - 64px)}
 .view{display:none}.view.on{display:block}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:22px}
 .head h1{font-size:clamp(30px,4vw,44px);line-height:1}
@@ -257,7 +259,7 @@ body.locked .tabs,body.locked #lockBtn,body.locked #toDossier,body.locked #toTim
 .acc::first-letter,.kick::first-letter,.kicker::first-letter{text-transform:uppercase}
 </style>
 </head>
-<body>
+<body class="locked">
 <header class="bar"><div class="wrap">
  <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg>wilbid <small data-i="sub">classement</small></a>
  <nav class="tabs" aria-label="Sections">
@@ -457,6 +459,7 @@ en:{sub:'leaderboard',t1:'Players',t7:'Kongossa',kgT:'Operation Kongossa',kgL:'T
  cDown:'The online database is not answering. Try again in a moment.',retry:'Try again',logout:'Sign out',loggedOut:'Signed out',
  lkWhyC:'The public leaderboard updates by itself on the website. Only organiser accounts can change the night.',lkScreenC:'See the public leaderboard',
  sync:{off:'Offline',ok:'Synced',saving:'Saving…',err:'No network, retrying'},newOk:'New night created'}};
+if(window.WB_TYPO)window.WB_TYPO(UI);
 let lang='fr';try{lang=localStorage.getItem('wb-lang')||'fr'}catch(e){}
 const L=()=>UI[lang],tx=o=>o?(o[lang]||o.fr):'';
 
@@ -495,7 +498,7 @@ $('#plist').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))retu
 /* ---- game pickers ---- */
 let eGame='wouri',sGame='mokolo';
 function picker(el,list,cur,mark){
- el.innerHTML=list.map(c=>`<button type="button" data-g="${c.id}" class="${c.id===cur?'on':''}${c.img?'':' x'}">${c.img?`<img src="assets/em-${c.img}.jpg" alt="">`:''}${esc(tx(c.name))}${mark&&mark(c)?'<i class="ok"></i>':''}</button>`).join('');
+ el.innerHTML=list.map(c=>`<button type="button" data-g="${c.id}" class="${c.id===cur?'on':''}${c.img?'':' x'}">${c.img?`<img src="assets/em-${c.img}.jpg" alt="" loading="lazy" decoding="async">`:''}${esc(tx(c.name))}${mark&&mark(c)?'<i class="ok"></i>':''}</button>`).join('');
 }
 $('#egp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){eGame=b.dataset.g;renderTeams()}});
 $('#sgp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){sGame=b.dataset.g;renderEntry()}});
@@ -597,7 +600,7 @@ function kgScore(){
 }
 const kgName=id=>st.players.find(p=>p.id===id)?.name||'?';
 const kgTask=x=>{const b=FIL.bank[x.k][x.i]||['',''];return lang==='en'?b[1]:b[0]};
-const kgQuote=t=>lang==='en'?'“'+t+'”':'« '+t+' »';
+const kgQuote=t=>lang==='en'?'“'+t+'”':'«\u00a0'+t+'\u00a0»';
 function renderKg(){
  const u=L(),kg=st.kg;
  const btn=$('#kgDraw');btn.textContent=kgArm?u.kgSure:kg?u.kgRedraw:u.kgDraw;btn.classList.toggle('red',!!kgArm);btn.disabled=ranked().length<4;$('#kgPrint').disabled=!kg;
@@ -615,7 +618,7 @@ $('#kgBox').addEventListener('click',e=>{const b=e.target.closest('[data-kg]');i
 $('#kgPrint').addEventListener('click',()=>{const u=L(),kg=st.kg;if(!kg)return;
  const hs=[...new Set(kg.m.map(x=>x.h))].filter(id=>st.players.some(p=>p.id===id)).sort((a,b)=>kgName(a).localeCompare(kgName(b)));
  $('#kgSheet').innerHTML=hs.map(id=>KGK.map(k=>{const x=kg.m.find(y=>y.h===id&&y.k===k);if(!x)return '';
-  return `<div class="kc ${k}"><div class="bt"><span>${esc(tx(FIL.name))}</span><img src="assets/em-${FIL.id}.jpg" alt=""></div><div class="in"><div class="ty">${u.kgMission} ${esc(tx(FIL.kinds[k]))}</div><div class="tg">${u.kgTarget}</div><div class="tn">${esc(kgName(x.t))}</div><div class="ask">${esc(tx(FIL.ask[k]))}</div><div class="ts">${k==='mot'?esc(kgQuote(kgTask(x))):esc(kgTask(x))}</div>${k==='secret'?`<div class="ans">${u.kgAns} :</div>`:''}<div class="hn">${u.kgHunter} : ${esc(kgName(id))}</div><div class="rm">${u.kgRm}</div><div class="ln"><span>${u.kgSign}</span><span>Wilbid Game Night</span></div></div></div>`}).join('')).join('');
+  return `<div class="kc ${k}"><div class="bt"><span>${esc(tx(FIL.name))}</span><img src="assets/em-${FIL.id}.jpg" alt="" loading="lazy" decoding="async"></div><div class="in"><div class="ty">${u.kgMission} ${esc(tx(FIL.kinds[k]))}</div><div class="tg">${u.kgTarget}</div><div class="tn">${esc(kgName(x.t))}</div><div class="ask">${esc(tx(FIL.ask[k]))}</div><div class="ts">${k==='mot'?esc(kgQuote(kgTask(x))):esc(kgTask(x))}</div>${k==='secret'?`<div class="ans">${u.kgAns} :</div>`:''}<div class="hn">${u.kgHunter} : ${esc(kgName(id))}</div><div class="rm">${u.kgRm}</div><div class="ln"><span>${u.kgSign}</span><span>Wilbid Game Night</span></div></div></div>`}).join('')).join('');
  document.body.classList.add('pk');window.print()});
 
 /* ---- badges ---- */
@@ -803,6 +806,7 @@ function applyLang(){const u=L();document.documentElement.lang=lang;document.que
 $('#lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';try{localStorage.setItem('wb-lang',lang)}catch(e){}applyLang()});
 window.addEventListener('hashchange',route);
 route();applyLang();
+document.querySelectorAll('.yr').forEach(e=>e.textContent=Math.max(2026,new Date().getFullYear()));
 }
 </script>
 </body>

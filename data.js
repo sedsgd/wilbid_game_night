@@ -1,4 +1,6 @@
-/* Contenu du site : modifiable sans toucher au moteur. Chaque texte existe en français (fr) et en anglais (en). */
+/* Contenu du site : modifiable sans toucher au moteur. Chaque texte existe en français (fr) et en anglais (en).
+   art sur un jeu = son affiche existe dans assets/art-<id>.jpg (illustrations du fichier Figma de la saison) ;
+   la valeur est le cadrage du détail montré en haut de la page du jeu (object-position CSS). */
 /* Liens entre les pages. Sur GitHub Pages ou en local, on reste dans le dépôt ; ailleurs (versions Claude), on ouvre les artefacts. */
 window.WB_LOCAL = location.protocol === 'file:' || location.hostname.endsWith('github.io');
 window.WB_LINKS = window.WB_LOCAL ? {
@@ -43,7 +45,7 @@ window.WB_SCHEDULE = [
 ];
 
 /* Le jeu fil rouge : il dure toute la soirée, en parallèle des autres jeux. Même forme qu'un jeu, plus les 3 banques de missions. */
-window.WB_FIL = {id:'kongossa', num:'∞', fil:true, dur:{fr:'20h00 → 02h40', en:'8 pm → 2:40 am'}, max:15,
+window.WB_FIL = {id:'kongossa', art:'50% 44%', num:'∞', fil:true, dur:{fr:'20h00 → 02h40', en:'8 pm → 2:40 am'}, max:15,
  name:{fr:'Opération Kongossa', en:'Operation Kongossa'},
  kind:{fr:'le fil rouge : missions secrètes toute la nuit', en:'the all-night thread: secret missions'},
  fmt:{fr:'individuel', en:'solo'},
@@ -97,7 +99,7 @@ window.WB_FIL = {id:'kongossa', num:'∞', fil:true, dur:{fr:'20h00 → 02h40', 
 };
 
 window.WB_GAMES = [
-{id:'mokolo', num:'1', dur:'30', max:15,
+{id:'mokolo', art:'50% 40%', num:'1', dur:'30', max:15,
  name:{fr:'Le Marché de Mokolo', en:'Mokolo Market'},
  kind:{fr:'échange et négociation, brise-glace', en:'trading and haggling, icebreaker'},
  fmt:{fr:'individuel', en:'solo'},
@@ -119,20 +121,20 @@ window.WB_GAMES = [
         en:[['Goal completed','8 PW'],['1st, 2nd, 3rd to finish','+3, +2, +1 PW'],['Per different trading partner (max 4)','+1 PW']]},
  tip:{fr:'Un objectif « 4 identiques » est plus dur, mais tout le monde ne le sait pas : bluffez.', en:'A “4 of a kind” goal is harder, but nobody else knows yours: bluff.'}},
 
-{id:'quiestqui', num:'2', dur:'40', max:15,
+{id:'quiestqui', art:'50% 30%', num:'2', dur:'40', max:15,
  name:{fr:'Qui est qui ?', en:'Who is who?'},
  kind:{fr:'déduction sociale', en:'social deduction'},
  fmt:{fr:'individuel', en:'solo'},
  pitch:{fr:'Retrouver à qui appartient chaque anecdote, en posant des questions malignes.',
         en:'Work out who each story belongs to by asking clever questions.'},
  rules:{fr:[
-  'Une semaine avant, chaque inscrit remplit un formulaire anonyme avec 3 anecdotes vraies sur lui. Le MJ en garde une par personne et les numérote.',
+  'À l’inscription, chaque joueur donne jusqu’à 3 anecdotes vraies sur lui. Le MJ en garde une par personne et les numérote.',
   'Le jour J, les anecdotes sont affichées au mur. Chaque joueur reçoit une grille vierge.',
   'Pendant 25 minutes, on circule et on pose des questions. Interdit de demander « c’est toi, l’anecdote 7 ? ». Interdit de mentir. On peut refuser de répondre 2 fois.',
   'Au bout du temps, chacun rend sa grille avec un nom pour chaque anecdote.',
   'Le MJ révèle les réponses une par une, et chaque propriétaire raconte son histoire en 30 secondes.'],
  en:[
-  'A week before, everyone fills in an anonymous form with 3 true stories about themselves. The game master keeps one per person and numbers them.',
+  'When signing up, each player gives up to 3 true stories about themselves. The game master keeps one per person and numbers them.',
   'On the night, the stories are posted on the wall. Each player gets a blank grid.',
   'For 25 minutes, walk around and ask questions. You may not ask “is story 7 yours?”. You may not lie. You may refuse to answer twice.',
   'When time is up, hand in your grid with one name for each story.',
@@ -141,7 +143,7 @@ window.WB_GAMES = [
         en:[['Per correct answer (max 12)','1 PW'],['Mystery bonus: less than a third guessed your story','+3 PW']]},
  tip:{fr:'Posez des questions de côté : « tu as déjà vécu à Douala ? » en dit plus qu’on ne croit.', en:'Ask sideways questions: “have you ever lived in Douala?” tells you more than you think.'}},
 
-{id:'njangi', num:'3', dur:'30', max:15,
+{id:'njangi', art:'50% 38%', num:'3', dur:'30', max:15,
  name:{fr:'Le Njangi', en:'The Njangi'},
  kind:{fr:'enchères et psychologie', en:'bidding and mind games'},
  fmt:{fr:'individuel', en:'solo'},
@@ -164,7 +166,7 @@ window.WB_GAMES = [
         en:[['Kola won','1 Kola = 1 PW at the end'],['Per round won (max 15)','+2 PW']]},
  tip:{fr:'Tout le monde pense à miser 4. Le 3 gagne plus souvent qu’on ne l’imagine.', en:'Everyone thinks of bidding 4. A 3 wins more often than you would expect.'}},
 
-{id:'duos', num:'4', dur:'45', max:12,
+{id:'duos', art:'50% 46%', num:'4', dur:'45', max:12,
  name:{fr:'Le Carrefour des Duos', en:'Duos Crossroads'},
  kind:{fr:'énigmes à deux, rencontres', en:'puzzles in pairs, meeting people'},
  fmt:{fr:'duos tournants', en:'rotating pairs'},
@@ -186,7 +188,7 @@ window.WB_GAMES = [
         en:[['Per puzzle solved, for each partner (max 9)','1 PW'],['Mutual choice of best partner','+3 PW each']]},
  tip:{fr:'Les choix réciproques restent discrets : seuls les deux intéressés sont prévenus.', en:'Mutual choices stay private: only the two people concerned are told.'}},
 
-{id:'wouri', num:'5', dur:'45', max:15,
+{id:'wouri', art:'50% 36%', num:'5', dur:'45', max:15,
  name:{fr:'Le Pont du Wouri', en:'Wouri Bridge'},
  kind:{fr:'négociation, alliances et trahison', en:'negotiation, alliances and betrayal'},
  fmt:{fr:'équipes de 3', en:'teams of 3'},
@@ -208,7 +210,7 @@ window.WB_GAMES = [
         en:[['Planks left ÷ 2, rounded up','PW for each member'],['Cap','15 PW']]},
  tip:{fr:'Une réputation se construit en 2 tours et se perd en 1.', en:'A reputation takes 2 rounds to build and 1 to lose.'}},
 
-{id:'code', num:'6', dur:'50', max:15,
+{id:'code', art:'50% 34%', num:'6', dur:'50', max:15,
  name:{fr:'Le Code du Chef', en:'The Chief’s Code'},
  kind:{fr:'déduction, échange d’informations, bluff', en:'deduction, information trading, bluff'},
  fmt:{fr:'équipes de 3', en:'teams of 3'},
@@ -230,7 +232,7 @@ window.WB_GAMES = [
         en:[['1st team to crack it, per round','5 PW'],['2nd team','3 PW'],['3rd team','1 PW']]},
  tip:{fr:'Une info achetée se vérifie avec un essai bien choisi avant de s’y fier.', en:'Check a bought clue with one well-chosen guess before you trust it.'}},
 
-{id:'feymen', num:'7', dur:'50', max:15,
+{id:'feymen', art:'50% 30%', num:'7', dur:'50', max:15,
  name:{fr:'Les Feymen', en:'The Feymen'},
  kind:{fr:'rôles cachés, bluff, déduction', en:'hidden roles, bluff, deduction'},
  fmt:{fr:'individuel', en:'solo'},
@@ -254,7 +256,7 @@ window.WB_GAMES = [
         en:[['Two “Honest”','2 PW each'],['One “Scam”','3 PW to the scammer, 0 to the victim'],['Two “Scam”','1 PW each, nothing announced'],['Feyman correctly named by an honest player','+2 PW'],['Feyman named by more than half','loses their PW for this game'],['Feyman not unmasked','+5 PW']]},
  tip:{fr:'Une victime sait avec qui elle a traité. Croisez les listes avant de voter.', en:'A victim knows who they dealt with. Cross-check the lists before you vote.'}},
 
-{id:'trone', num:'F', fin:true, dur:'30', max:36,
+{id:'trone', art:'50% 36%', num:'F', fin:true, dur:'30', max:36,
  name:{fr:'Le Trône de Kola', en:'The Kola Throne'},
  kind:{fr:'la finale, bluff et enchères', en:'the final, bluff and bidding'},
  fmt:{fr:'les 4 premiers', en:'top 4 players'},
@@ -276,3 +278,12 @@ window.WB_GAMES = [
         en:[['Prizes won','36 PW at stake'],['Correct crowd bet','+3 PW in the standings']]},
  tip:{fr:'Garder son 8 pour le dernier lot, tout le monde y pense aussi.', en:'Saving your 8 for the last prize? Everyone else is thinking the same.'}}
 ];
+
+/* Typographie française : espace insécable après « et avant » : ; ! ?, et entre un nombre et son unité,
+   pour qu'aucune ponctuation ni unité ne se retrouve seule en début de ligne. WB_TYPO traite tous les textes d'un objet. */
+{
+ const nb = s => s.replace(/« /g, '«\u00a0').replace(/ ([»:;!?])/g, '\u00a0$1').replace(/(\d) (PW|Kola|€|min|h|%|pm|am)(?![\wà-ÿ])/g, '$1\u00a0$2');
+ const walk = o => { if (typeof o === 'string') return nb(o); if (o && typeof o === 'object') for (const k in o) o[k] = walk(o[k]); return o; };
+ window.WB_NB = nb; window.WB_TYPO = walk;
+ [window.WB_SCHEDULE, window.WB_FIL, window.WB_GAMES].forEach(walk);
+}

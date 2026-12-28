@@ -10,7 +10,6 @@ html{background:#cfd2e0}
 body{margin:0;font:12pt/1.45 var(--f-text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .slide{width:338.67mm;height:190.5mm;position:relative;overflow:hidden;padding:16mm 20mm 18mm;margin:0 auto 8mm;break-after:page;page-break-after:always}
 @media print{html{background:none}.slide{margin:0}}
-@media screen and (max-width:900px){.slide{width:100%;height:auto;padding:24px 20px 56px}.split{grid-template-columns:1fr!important}.side{display:none}.grid,.flow,.big,.asks,.pillars{grid-template-columns:1fr 1fr!important}.flow .ar{display:none}.cover{min-height:640px}.cv{width:100%!important;opacity:.35}}
 @media screen and (min-width:901px) and (max-width:1340px){.slide{zoom:.76}}
 @media screen and (min-width:901px) and (max-width:1060px){.slide{zoom:.68}}
 .light{background:var(--paper);color:var(--indigo)}
@@ -38,8 +37,9 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .cover p{font-size:13pt;color:var(--soft);margin:0;max-width:120mm}
 
 /* pillars */
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
-.pillars div{border-top:2mm solid var(--indigo);padding-top:4mm}
+/* titre et texte de chaque colonne partagent les rangées de la grille : les textes restent alignés même si un titre passe sur deux lignes */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:0 6mm}
+.pillars div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;border-top:2mm solid var(--indigo);padding-top:4mm}
 .pillars div:nth-child(2){border-color:var(--kola)}.pillars div:nth-child(3){border-color:var(--palm)}
 .pillars b,.words b{display:block;font:800 15pt var(--f-display);letter-spacing:-.02em;margin-bottom:2mm}
 .pillars span{font-size:11pt;color:var(--mute)}
@@ -60,8 +60,10 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .kolarow p{margin:0;font-size:12pt;color:var(--mute)}
 
 /* games grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12mm 8mm;margin-top:4mm}
-.g{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;column-gap:3.5mm;align-items:start}
+/* même principe pour les 8 jeux : emblème, titre et texte sur des rangées partagées, 12 mm entre les deux lignes de jeux */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 8mm;margin-top:4mm}
+.g{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start}
+.g:nth-child(n+5){margin-top:12mm}
 .g img{width:26mm;height:26mm;border-radius:50%;margin-bottom:3mm}
 .g b{font:800 14pt/1.1 var(--f-display);letter-spacing:-.02em;margin:1mm 0 1.5mm}
 .g span{font-size:10.5pt;color:var(--soft);line-height:1.35}
@@ -92,14 +94,18 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .asks span{font-size:10.5pt;color:var(--mute)}
 .ready{display:flex;gap:5mm;align-items:baseline;background:var(--indigo);color:var(--chalk);border-radius:3mm;padding:5mm 6mm}
 .ready b{font:800 13pt var(--f-display);color:var(--palm);white-space:nowrap}
+.ready>b{flex:none}
 .ready span{font-size:11pt}
 
 .band{position:absolute;left:0;right:0;bottom:0;height:62mm;width:100%;object-fit:cover;object-position:center 45%}
 .band-fade{position:absolute;left:0;right:0;bottom:44mm;height:20mm;background:linear-gradient(180deg,#fff,rgba(255,255,255,0))}
+/* pied de page posé sur une image : un voile sombre en bas le garde lisible */
+.band-shade{position:absolute;left:0;right:0;bottom:0;height:22mm;background:linear-gradient(0deg,rgba(13,21,56,.82),rgba(13,21,56,0));z-index:2}
 .over .sfoot{color:#fff;opacity:.9;z-index:3}
 .kolarow{margin-top:4mm}
 
-.pat{position:absolute;left:0;right:0;bottom:0;height:34mm;background:url(assets/pattern.jpg) center 30%/70mm auto repeat-x}
+/* bande ndop de la dernière diapositive, sur un socle indigo plein qui porte le pied de page */
+.pat{position:absolute;left:0;right:0;bottom:0;height:38mm;background:linear-gradient(var(--indigo),var(--indigo)) bottom/100% 15mm no-repeat,url(assets/pattern.jpg) center 30%/70mm auto repeat-x}
 
 .pub{grid-template-columns:repeat(4,1fr);margin:4mm 0 8mm}.light .big b{color:var(--kola)}.light .big span{color:var(--mute);font-size:11.5pt}
 .give{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-bottom:6mm}
@@ -114,13 +120,37 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 .tiers span{font-size:10.5pt;opacity:.85}
 .pub b{white-space:nowrap;font-size:34pt}
 .pub{grid-template-columns:.8fr 1.4fr .9fr 1fr}
+.acc::first-letter,.kick::first-letter,.kicker::first-letter{text-transform:uppercase}
+
+/* Téléphone : chaque diapositive devient une section à la hauteur de son contenu, sur une ou deux colonnes.
+   Ce bloc reste en fin de fichier pour passer après les règles des diapositives. */
+@media screen and (max-width:900px){
+ .slide{width:100%;height:auto;padding:32px 20px 60px;margin:0 0 8px}
+ h2{font-size:clamp(22px,6.4vw,34px);max-width:none;overflow-wrap:break-word}
+ .lead{font-size:16px}
+ .split{display:block;padding-right:20px}.side{display:none}
+ .sfoot,.split .sfoot{left:20px;right:20px;bottom:18px}
+ .cover{min-height:600px}.cv{width:100%;opacity:.22}.cover::after{display:none}
+ .cvl{left:20px;right:20px;top:20px;bottom:28px;width:auto}.cover h1{font-size:clamp(34px,11vw,58px)}.cover p{max-width:none}
+ .cover .pill{left:auto;right:0;top:4px}
+ .pillars,.words,.give,.tiers,.asks{grid-template-columns:1fr;gap:18px}
+ .pillars div{display:block}
+ .big,.pub{grid-template-columns:1fr 1fr;gap:18px 14px}.pub b{font-size:22pt}
+ .grid{grid-template-columns:1fr 1fr}
+ .g:nth-child(n+3){margin-top:26px}
+ .flow{grid-template-columns:1fr;gap:8px}.flow .ar{display:none}.st{min-height:0;padding:16px}
+ .kolarow{align-items:flex-start}
+ .tl{grid-template-columns:1fr 1fr;gap:16px 14px}.tl .bar{margin-bottom:4px}
+ .ready{flex-direction:column;gap:6px}.ready span{overflow-wrap:anywhere}
+ .band{position:static;display:block;width:calc(100% + 40px);max-width:none;height:170px;margin:8px -20px -60px}
+ .band-fade{display:none}
+ .pat{position:static;height:124px;margin:28px -20px -60px;background:linear-gradient(var(--indigo),var(--indigo)) bottom/100% 52px no-repeat,url(assets/pattern.jpg) center 30%/250px auto repeat-x}
+}
+
 .wb-back{position:fixed;top:12px;left:12px;z-index:9;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#141E4A;color:#F4F3EF;font:800 14px Manrope,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .wb-back:hover{background:#2B3F9E}
 @media print{.wb-back{display:none}}
-.acc::first-letter,.kick::first-letter,.kicker::first-letter{text-transform:uppercase}
-</style></head><body>
-<a class="wb-back" id="wbBack" href="../../index.html">← Wilbid</a>
-<script>{const l=location.protocol==='file:'||location.hostname.endsWith('github.io');if(!l){const a=document.getElementById('wbBack');a.href='https://claude.ai/artifact/2QtXWpNXxMSQ8yavfC1Kc6';a.target='_blank';a.rel='noopener'}}</script><section class="slide cover">
+</style></head><body><section class="slide cover">
 <img class="cv" src="assets/hero.jpg" alt="">
 <div class="cvl">
 <div class="pill"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg><b>wilbid</b></div>
@@ -150,7 +180,7 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 <div class="sfoot"><span><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg> Wilbid Game Night</span><span>3 / 8</span></div></section><section class="slide light">
 <div class="acc">notre public</div>
 <h2>Un public jeune, fidèle et très connecté</h2>
-<div class="big pub"><div><b>35</b><span>membres dans la communauté WhatsApp</span></div><div><b>15 à 20+</b><span>participants à chaque soirée</span></div><div><b>4</b><span>soirées par an, deux par semestre</span></div><div><b>8 h</b><span>de présence, de 19h30 à 4h</span></div></div>
+<div class="big pub"><div><b>35</b><span>membres dans la communauté WhatsApp</span></div><div><b>15 à 20+</b><span>participants à chaque soirée</span></div><div><b>4</b><span>soirées par an, deux par semestre</span></div><div><b>8 h</b><span>de présence, de 19h30 à 4h</span></div></div>
 <p class="lead w">Des étudiants camerounais, francophones et anglophones, installés à Bamberg, Erlangen et Nürnberg. Ils s'organisent et partagent tout sur WhatsApp et Instagram, et ils recommandent ce qu'ils aiment.</p>
 <div class="kolarow"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#E0452F"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#fff"/></svg><p>Une soirée longue et rythmée : votre nom n'est pas vu une fois en passant, mais toute la nuit, sur les badges, les cartes et au moment de la finale.</p></div>
 <div class="sfoot"><span><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg> Wilbid Game Night</span><span>4 / 8</span></div></section><section class="slide dark">
@@ -162,14 +192,14 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 <h2>On se rencontre d'abord, on se trahit après le repas</h2>
 <div class="tl"><div class="bar"><i style="flex:3.25" class="c1"></i><i style="flex:1" class="c2"></i><i style="flex:3" class="c3"></i><i style="flex:1.25" class="c4"></i><i style="flex:.75" class="c5"></i></div><div class="n"><b>19h30</b><span class="nl">Accueil</span><span class="ns"></span></div><div class="n"><b>20h00</b><span class="nl">Mokolo, Qui est qui, Njangi, Duos</span><span class="ns">se rencontrer</span></div><div class="n"><b>22h45</b><span class="nl">Repas</span><span class="ns">chacun apporte un plat</span></div><div class="n"><b>23h45</b><span class="nl">Wouri, Code du Chef, Feymen</span><span class="ns">la stratégie</span></div><div class="n"><b>02h45</b><span class="nl">Classement</span><span class="ns"></span></div><div class="n"><b>03h00</b><span class="nl">Finale</span><span class="ns">4 joueurs</span></div><div class="n"><b>03h30</b><span class="nl">Gains, photo, ambiance</span><span class="ns"></span></div></div>
 <p class="lead w mt">De 19h30 à 4h environ, puis ambiance libre jusqu'au matin. Si la soirée prend du retard, on saute le Njangi sans casser le classement.</p>
-<img class="band" src="assets/flatlay.jpg" alt=""><div class="band-fade"></div>
+<img class="band" src="assets/flatlay.jpg" alt=""><div class="band-fade"></div><div class="band-shade"></div>
 <div class="sfoot"><span><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg> Wilbid Game Night</span><span>6 / 8</span></div></section><section class="slide dark split">
 <div class="txt">
 <div class="acc y">le partenariat</div>
 <h2>Ce que vous apportez, ce que vous y gagnez</h2>
 <div class="give"><div><h3>Vous pouvez apporter</h3><ul><li>Un lieu pour une nuit</li><li>Des lots ou une contribution à la cagnotte</li><li>Des boissons ou de la nourriture</li><li>L'impression des livrets, cartes et badges</li></ul></div>
 <div><h3>Vous y gagnez</h3><ul><li>Votre logo sur les badges, livrets et cartes</li><li>Une mention dans les annonces WhatsApp et Instagram</li><li>Un jeu ou la finale « présenté par » vous</li><li>Un lot remis en votre nom, et les photos de la soirée</li></ul></div></div>
-<p class="note">Aujourd'hui, la soirée tient sur 8 € de cotisation par joueur et 57 € de matériel. Chaque apport va directement à l'expérience des participants.</p>
+<p class="note">Aujourd'hui, la soirée tient sur 8 € de cotisation par joueur et 60 € de matériel. Chaque apport va directement à l'expérience des participants.</p>
 </div>
 <img class="side" src="assets/trone.jpg" alt="">
 <div class="sfoot"><span><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg> Wilbid Game Night</span><span>7 / 8</span></div></section><section class="slide light over">
@@ -182,4 +212,7 @@ h2{font-size:30pt;line-height:1;margin:2mm 0 6mm;max-width:230mm;text-wrap:balan
 </div>
 <div class="ready"><b>Parlons-en</b><span>Nous adaptons chaque formule à ce que vous pouvez offrir. Écrivez-nous : <b style="font:inherit;font-weight:800">delta98@yahoo.com</b>, ou via sedsgd.github.io/wilbid_game_night/partenaires.html</span></div>
 <div class="pat"></div>
-<div class="sfoot"><span><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg> Wilbid Game Night</span><span>8 / 8</span></div></section></body></html>
+<div class="sfoot"><span><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 24 24)" fill="#F2B705"><circle cx="14" cy="14" r="9.2"/><circle cx="34" cy="14" r="9.2"/><circle cx="14" cy="34" r="9.2"/><circle cx="34" cy="34" r="9.2"/></g><path d="M24 19 29 24 24 29 19 24Z" fill="#141E4A"/></svg> Wilbid Game Night</span><span>8 / 8</span></div></section>
+<a class="wb-back" id="wbBack" href="../../index.html">← Wilbid</a>
+<script>{const l=location.protocol==='file:'||location.hostname.endsWith('github.io');if(!l){const a=document.getElementById('wbBack');a.href='https://claude.ai/artifact/2QtXWpNXxMSQ8yavfC1Kc6';a.target='_blank';a.rel='noopener'}}</script>
+</body></html>
